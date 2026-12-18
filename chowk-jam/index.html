@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#d8341e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A rush-hour puzzle at a busy Indian chowk. Tap the autos out of a packed lot in the right order so every passenger gets a ride before the stand jams." />
+    <title>Chowk Jam</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-Cm1GtYLV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2d0CwBj.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+        <span class="chip grow"><b id="hName"></b><i id="hLabel"></i></span>
+        <span class="chip coin" title="Coins"><span class="cn"></span><b id="hCoins"></b></span>
+        <button type="button" class="hb" id="bRestart" aria-label="Start the level again">&#8634;</button>
+      </div>
+      <div id="ctl">
+        <button type="button" class="bo" id="bUndo" aria-label="Undo the last auto"><span>&#8630;</span>Undo<small><i class="cn"></i>10</small></button>
+        <button type="button" class="bo" id="bSpace" aria-label="One more space at the stand"><span>&#10010;</span>Space<small><i class="cn"></i>30</small></button>
+        <button type="button" class="bo" id="bCrane" aria-label="Crane: lift any auto out"><span>&#9875;</span>Crane<small><i class="cn"></i>50</small></button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">horn ok please</p>
+        <h1>Chowk <span>Jam</span></h1>
+        <p class="lede">Rush hour at the chowk. Tap the autos out of the packed lot <b>in the right order</b>, so every passenger in the queue gets a ride of their colour before the stand fills up.</p>
+        <button type="button" class="big" id="bPlay">Play</button>
+        <button type="button" class="daily" id="bDaily"><b>Daily jam</b><small id="dLine"></small></button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="map" class="screen" hidden>
+      <div class="card wide">
+        <h2>The City</h2>
+        <p class="sub">Clear a level with no boosters for ★★★. The first level of every neighbourhood is open. <span class="coinline"><i class="cn"></i><b id="mCoins"></b></span></p>
+        <div id="levelList"></div>
+        <div class="row"><button type="button" class="tog" id="kBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pRestart">Restart</button><button type="button" class="tog" id="pMenu">Map</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead">Chowk cleared!</h2>
+        <p class="stars" id="rStars"></p>
+        <p class="sub" id="rText"></p>
+        <p class="gain" id="rGain"></p>
+        <button type="button" class="big" id="rNext">Next level</button>
+        <div class="row"><button type="button" class="tog" id="rRetry">Play again</button><button type="button" class="tog" id="rMenu">Map</button></div>
+      </div>
+    </div>
+
+    <div id="fail" class="pop" hidden>
+      <div class="card">
+        <h2>Jammed!</h2>
+        <p class="sub" id="fText"></p>
+        <div class="row boosts">
+          <button type="button" class="tog warm" id="fSpace">+1 space <small><i class="cn"></i>30</small></button>
+          <button type="button" class="tog warm" id="fUndo">Undo <small><i class="cn"></i>10</small></button>
+        </div>
+        <button type="button" class="big" id="fRetry">Try again</button>
+        <div class="row"><button type="button" class="tog" id="fMenu">Map</button></div>
+      </div>
+    </div>
+  </body>
+</html>

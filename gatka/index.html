@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a1a12" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Gatka</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-uMVfnwRK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B_WU4N69.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="bars">
+        <div class="side l"><b id="n0"></b><i class="hp"><em id="hg0"></em><span id="hp0"></span></i><i class="dum"><span id="dm0"></span></i><span class="pips" id="pp0"></span></div>
+        <div id="clock">45</div>
+        <div class="side r"><b id="n1"></b><i class="hp"><em id="hg1"></em><span id="hp1"></span></i><i class="dum"><span id="dm1"></span></i><span class="pips" id="pp1"></span></div>
+      </div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="Moves">?</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <div id="call"></div>
+      <div id="words"></div>
+      <div class="ctl p0"><div class="zone" data-p="0"><div class="knob"></div></div><button type="button" class="btn hop" data-p="0" data-k="h" aria-label="Hop back"></button><button type="button" class="btn shield" data-p="0" data-k="b" aria-label="Shield"></button><button type="button" class="btn strike" data-p="0" data-k="a" aria-label="Strike"></button></div>
+      <div class="ctl p1"><div class="zone" data-p="1"><div class="knob"></div></div><button type="button" class="btn hop" data-p="1" data-k="h" aria-label="Player 2 hop back"></button><button type="button" class="btn shield" data-p="1" data-k="b" aria-label="Player 2 shield"></button><button type="button" class="btn strike" data-p="1" data-k="a" aria-label="Player 2 strike"></button></div>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card"><h1>Gatka</h1>
+        <p>Stick and shield. Read the blow, parry, strike back.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="duo">2 players</button><button type="button" class="tog" id="tHow">Moves</button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div></div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>The road to the river</h2><span id="total"></span></header><div class="worlds" id="worlds"></div></div>
+    </main>
+    <div id="pick" class="pop" hidden><h2>2 players</h2><p id="pickKeys"></p><div class="venues" id="venues"></div><button type="button" class="tog" id="pickBack">Back</button></div>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Fight on</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pHow">Moves</button><button type="button" class="tog" id="pMap">Leave</button></div></div>
+    <div id="info" class="pop" hidden><h2>Moves</h2><div id="iList"></div><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="win" class="pop" hidden><h2 id="wT"></h2><div class="starline" id="wS"></div><div id="wP"></div><button type="button" class="big" id="next"></button><div class="row"><button type="button" class="tog" id="wRetry">Again</button><button type="button" class="tog" id="wMap">Ladder</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

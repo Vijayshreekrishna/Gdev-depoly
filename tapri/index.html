@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a160c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Run a roadside chai stall from dawn to night. Brew each pot just right, serve the morning and evening rush, buy milk at the mandi, make friends with your regulars and save up for a real shop in 30 days." />
+    <title>Tapri</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-D60L-nbq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGbPfIeq.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+        <span class="chip grow"><b id="hDay"></b><small id="hWx"></small></span>
+        <span class="chip" title="Cash"><b id="hCash"></b></span>
+        <span class="chip" title="Your name on the street (more people stop)"><small>name</small><b id="hRep"></b></span>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a roadside chai stall</p>
+        <h1>Tapri</h1>
+        <p class="lede">Brew every pot just right, serve the <b>morning and evening rush</b>, buy milk at the mandi before dawn, befriend your regulars, and save <b id="goalT"></b> for a real shop in 30 days.</p>
+        <button type="button" class="big" id="bGo">Start</button>
+        <button type="button" class="tog wide" id="bNew" hidden>New season</button>
+        <button type="button" class="daily" id="bDaily"><span>Aaj ka rush</span><small id="dInfo"></small></button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="night" class="screen" hidden>
+      <div class="card wide">
+        <h2 id="nHead"></h2>
+        <p class="sub" id="nSub"></p>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" data-tab="hisaab">Hisaab</button>
+          <button type="button" class="tab" data-tab="mandi">Mandi</button>
+          <button type="button" class="tab" data-tab="dukaan">Upgrades</button>
+          <button type="button" class="tab" data-tab="daam">Prices</button>
+        </div>
+        <div class="pane" id="p-hisaab"></div>
+        <div class="pane" id="p-mandi" hidden></div>
+        <div class="pane" id="p-dukaan" hidden></div>
+        <div class="pane" id="p-daam" hidden></div>
+        <p class="fore" id="nFore"></p>
+        <button type="button" class="big" id="nOpen">Open the tapri</button>
+        <div class="row"><button type="button" class="tog" id="nHome">Save &amp; quit</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <p class="sub" id="pSub"></p>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+        <div class="row"><button type="button" class="tog" id="pQuit">Quit to title</button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead"></h2>
+        <p class="big-num" id="rNum"></p>
+        <p class="sub" id="rText"></p>
+        <button type="button" class="big" id="rGo">Again</button>
+        <div class="row"><button type="button" class="tog" id="rHome">Title</button></div>
+      </div>
+    </div>
+  </body>
+</html>

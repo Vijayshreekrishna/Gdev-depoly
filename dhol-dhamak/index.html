@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b1440" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Throw dandiya sticks into a spinning festival drum. Every hit plays a beat. Touch another stick and it's over." />
+    <title>Dhol Dhamak</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CDG-psUV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BlkhGNhU.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <button type="button" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+      <div id="stageInfo"><b id="hName"></b><span id="dots"></span></div>
+      <div id="chips"><span class="chip" id="cBells" title="Bells rung"><i class="bico"></i><b id="hBells">0</b></span><span class="chip" id="cSpare" title="Spare chance">spare</span></div>
+      <div id="tip" hidden></div>
+      <div id="banner" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a festival drum game</p>
+        <h1>Dhol<br />Dhamak</h1>
+        <p class="lede"><b>Tap</b> to throw a dandiya stick into the spinning dhol. Every hit plays a beat. Touch another stick and it's over.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="bMela">Endless Mela</button><button type="button" class="tog" id="bSkins">Sticks</button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="fests" class="screen" hidden>
+      <div class="card wide">
+        <h2>Festivals</h2>
+        <p class="sub">Five drums each; the fifth is a boss. One spare chance per festival.</p>
+        <div class="list" id="festList"></div>
+        <div class="row"><button type="button" class="tog" id="fBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <main id="skins" class="screen" hidden>
+      <div class="card wide">
+        <h2>Sticks</h2>
+        <p class="sub" id="skinSub"></p>
+        <div class="list" id="skinList"></div>
+        <div class="row"><button type="button" class="tog" id="sBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pRestart">Restart</button><button type="button" class="tog" id="pQuit">Festivals</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="over" class="pop" hidden>
+      <div class="card">
+        <h2 id="oHead">Clang!</h2>
+        <p class="sub" id="oText"></p>
+        <button type="button" class="big" id="oMain">Try again</button>
+        <div class="row"><button type="button" class="tog" id="oAlt">Restart festival</button><button type="button" class="tog" id="oQuit">Festivals</button></div>
+      </div>
+    </div>
+
+    <div id="done" class="pop" hidden>
+      <div class="card">
+        <p class="eyebrow" id="dEyebrow">festival cleared</p>
+        <h2 id="dHead"></h2>
+        <p class="stars" id="dStars"></p>
+        <p class="sub" id="dText"></p>
+        <button type="button" class="big" id="dMain">Next festival</button>
+        <div class="row"><button type="button" class="tog" id="dAgain">Play again</button><button type="button" class="tog" id="dQuit">Festivals</button></div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#14283a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Kaanta: cast, strike and land the fish of four waters, from the village pond to the night sea." />
+    <title>Kaanta</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CIPJi7IB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B7j_crsO.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><p>Untangling the line<i>…</i></p></div>
+    <div id="hud" hidden>
+      <div class="chip" id="where"><b id="hWater"></b><span><i id="hClock"></i> · <i id="hMoney"></i></span></div>
+      <div class="tools"><button type="button" id="bChits" aria-label="Bablu Chacha's chits">✎</button><button type="button" id="bJournal" aria-label="Fish journal">❦</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="today" class="chip"></div>
+      <div id="call"></div>
+      <div id="hint"></div>
+      <div id="power" hidden><i id="powerI"></i></div>
+      <button type="button" id="bBait" class="bait" aria-label="Change bait"><i id="baitDot"></i><span id="baitName"></span></button>
+      <div id="baits" class="baits" hidden></div>
+      <div id="fightBox" hidden>
+        <div class="meter" aria-hidden="true"><i id="tens"></i><b class="red"></b><span id="tensW">line</span></div>
+        <div class="fishbar" aria-hidden="true"><i id="stam"></i><span id="fishW"></span></div>
+      </div>
+      <button type="button" id="bLift" class="lift" hidden>Lift rod</button>
+      <div id="keys"></div>
+    </div>
+
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card">
+        <h1>Kaanta</h1>
+        <p class="tag">Cast, strike and land the fish of four waters.</p>
+        <button type="button" class="big" id="tGo">Go fishing</button>
+        <p class="sub" id="tSub"></p>
+        <div class="row"><button type="button" class="tog alt" id="tJournal">Fish journal</button><button type="button" class="tog alt" id="tShop">Tackle shop</button></div>
+        <div class="row"><button type="button" class="tog" id="tHow">How to fish</button><button type="button" class="tog" id="tMusic">Music</button><button type="button" class="tog" id="tSfx">Sounds</button><button type="button" class="tog" id="tFull">Full screen</button></div>
+      </div>
+    </main>
+    <main id="waters" class="screen" hidden>
+      <div class="card wide">
+        <header><button type="button" class="tog" id="wBack">Back</button><h2>Where to?</h2><span id="wMoney"></span></header>
+        <div class="wgrid" id="wgrid"></div>
+      </div>
+    </main>
+
+    <section id="catch" class="pop" hidden>
+      <small class="kick" id="cKick"></small>
+      <canvas id="cPic" width="512" height="256"></canvas>
+      <h2 id="cName"></h2>
+      <p class="en" id="cEn"></p>
+      <dl class="stats"><div><dt>Weight</dt><dd id="cKg"></dd></div><div><dt>Length</dt><dd id="cCm"></dd></div><div><dt>Sold for</dt><dd id="cRs"></dd></div></dl>
+      <p class="note" id="cNote"></p>
+      <ul class="done" id="cDone"></ul>
+      <button type="button" class="big" id="cOk">Keep fishing</button>
+    </section>
+    <section id="journal" class="pop wide-pop" hidden>
+      <h2>Fish journal</h2>
+      <div class="tabs" id="jTabs"></div>
+      <div class="jgrid" id="jGrid"></div>
+      <button type="button" class="big" id="jOk">Close</button>
+    </section>
+    <section id="shop" class="pop wide-pop" hidden>
+      <h2>Bablu's tackle shop</h2>
+      <p id="sMoney"></p>
+      <div class="sgrid" id="sGrid"></div>
+      <button type="button" class="big" id="sOk">Close</button>
+    </section>
+    <section id="chits" class="pop" hidden>
+      <small class="kick">Bablu Chacha's chits</small>
+      <h2 id="kTitle"></h2>
+      <ul class="chitlist" id="kList"></ul>
+      <p id="kNext"></p>
+      <button type="button" class="big" id="kOk">Close</button>
+    </section>
+    <section id="pause" class="pop" hidden>
+      <h2>Paused</h2>
+      <button type="button" class="big" id="pResume">Keep fishing</button>
+      <div class="row"><button type="button" class="tog alt" id="pChai">Chai break (+2 hours)</button><button type="button" class="tog" id="pShop">Tackle shop</button></div>
+      <div class="row"><button type="button" class="tog" id="pWater">Change water</button><button type="button" class="tog" id="pTitle">Title</button></div>
+    </section>
+    <section id="how" class="pop" hidden>
+      <h2>How to fish</h2>
+      <ul id="howList"></ul>
+      <button type="button" class="big" id="howOk">Got it</button>
+    </section>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

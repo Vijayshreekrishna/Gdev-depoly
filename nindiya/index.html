@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0e1033" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Walk on, little dreamer: an endless sleepwalk through a printed night." />
+    <title>Nindiya</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CHhXjt4z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwBw2Lrf.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="score" class="chip"><b id="hDist">0 m</b><span><i id="hFly">0</i> fireflies</span></div>
+      <div id="sleep" class="chip" aria-label="Stumbles left before you wake"><span id="moons"></span><span class="fuel"><span id="hFuel"></span></span></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="call"></div>
+      <div id="tip" hidden></div>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../dream-trilogy/" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">Dream Trilogy</a>
+      <div class="card big-card">
+        <p class="eyebrow">an endless sleepwalk</p>
+        <h1>Nindiya</h1>
+        <p class="lede">Walk on, little dreamer. Step round the thorns, leap the holes, float over the long ones, and never wake the cats.</p>
+        <button type="button" class="big" id="play">Dream</button>
+        <p class="best" id="best"></p>
+        <p class="how" id="how"></p>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button><button type="button" class="tog" id="tCalm"></button></div>
+      </div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Dozing</h2><button type="button" class="big" id="resume">Keep dreaming</button><div class="row"><button type="button" class="tog" id="pRetry">Dream again</button><button type="button" class="tog" id="pHome">Home</button></div></div>
+    <div id="info" class="pop" hidden><h2>How to dream</h2><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="over" class="pop" hidden><h2>You woke up</h2><p class="score" id="oScore"></p><ul class="stats" id="oStats"></ul><button type="button" class="big" id="again">Dream again</button><div class="row"><button type="button" class="tog" id="oHome">Home</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

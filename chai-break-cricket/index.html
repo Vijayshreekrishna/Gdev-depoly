@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1d1b4b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Chai Break Cricket</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-vpgHOSZ9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/CanvasPool-DfQXxD3T.js">
+    <link rel="modulepreload" crossorigin href="./assets/canvasUtils-DZ7oYXzw.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderTargetSystem-BWWgY-ov.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-Ba4Oqfp3.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTexelRangeRects-BL0zBsME.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Csd-m8y5.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="score"><b id="hScore">0/0</b><span id="hNeed"></span><i id="hOver"></i></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="Match info">i</button><button type="button" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <canvas id="radar" aria-label="Where the fielders are"></canvas>
+      <div id="who"></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <div id="call"></div>
+      <div id="timing"><b></b><div><i></i><u></u></div></div>
+      <button type="button" id="pL" class="pad" aria-label="Hit left">&#9664;</button>
+      <button type="button" id="pR" class="pad" aria-label="Hit right">&#9654;</button>
+      <button type="button" id="bBlock" class="mini">Block</button>
+      <button type="button" id="bAir" class="mini" aria-pressed="false">Ground</button>
+      <button type="button" id="bChai" aria-label="Drink chai"><svg viewBox="0 0 48 60" aria-hidden="true"><defs><clipPath id="gl"><path d="M6 4h36l-5 52H11z" /></clipPath></defs><path d="M6 4h36l-5 52H11z" fill="#dff4f2" opacity=".85" /><rect id="tea" x="0" y="60" width="48" height="60" fill="#b5651d" clip-path="url(#gl)" /><path d="M6 4h36l-5 52H11z" fill="none" stroke="#1d1b4b" stroke-width="4" stroke-linejoin="round" /></svg></button>
+      <button type="button" id="run" hidden><span>Run</span><kbd>Space</kbd></button>
+      <div id="keys"></div>
+    </div>
+
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="label"><h1>Chai Break<br />Cricket</h1>
+        <p>Twenty five chases. One cup of tea.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="bEndless">Endless</button><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="how" id="how"></p></div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="label wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>Pick a match</h2><span id="total"></span></header><div id="venues"></div></div>
+    </main>
+    <div id="pause" class="card" hidden><h2>Chai break</h2><button type="button" class="big" id="resume">Keep batting</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pMap">Matches</button></div></div>
+    <div id="info" class="card" hidden><h2 id="iT"></h2><p id="iGoal"></p><ul id="iList"></ul><button type="button" class="big" id="iClose">Bat on</button></div>
+    <div id="over" class="card" hidden><h2 id="oT"></h2><p id="oP"></p><div id="oLog"></div><div id="oAd"></div><button type="button" class="big" id="oNext">Next over</button></div>
+    <div id="win" class="card" hidden><h2 id="wT"></h2><div id="wS"></div><p id="wP"></p><button type="button" class="big" id="next"></button><div class="row"><button type="button" class="tog" id="wRetry">Play again</button><button type="button" class="tog" id="wMap">Matches</button></div></div>
+    <a id="banner" hidden><em>Ad</em><img alt="" hidden /><span><b></b><small></small></span></a>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

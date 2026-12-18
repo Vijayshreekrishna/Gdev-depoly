@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#5a1e0c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Pakad</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CkXEsaBS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjX2N2_y.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="board">
+        <div class="side" id="sA"><b class="nm"></b><span class="sc"></span><i class="pips"></i></div>
+        <div id="mid"><span id="mRaid"></span><span id="mWho"></span><em id="mDod" hidden>Do or die</em></div>
+        <div class="side" id="sB"><b class="nm"></b><span class="sc"></span><i class="pips"></i></div>
+      </div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">?</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <div id="call"></div>
+      <div class="stick" id="stick0" hidden><i></i></div>
+      <div class="stick" id="stick1" hidden><i></i></div>
+      <button type="button" class="act" id="act0">Kick</button>
+      <button type="button" class="act" id="act1">Kick</button>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card"><h1>Pakad</h1>
+        <p>Village kabaddi. Hold your breath, raid, tag and get home.</p>
+        <button type="button" class="big" id="bCareer">Career</button>
+        <div class="row"><button type="button" class="tog" id="bQuick">Quick match</button><button type="button" class="tog" id="bDuo">2 players</button><button type="button" class="tog" id="bHow">How to play</button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="how" id="tRecord"></p></div>
+    </main>
+    <main id="cups" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="cBack">Back</button><h2>Amrai Sher</h2><span class="hb"><button type="button" class="tog" id="cPractice">Practice</button><button type="button" class="tog hot" id="cAkhada">Akhada <span id="cPts"></span></button></span></header>
+        <div id="cupList"></div>
+      </div>
+    </main>
+    <main id="pick" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="kBack">Back</button><h2 id="kT">Pick a team</h2><span></span></header><p id="kSub" class="sub"></p><div id="teamList"></div></div>
+    </main>
+    <div id="akhada" class="pop" hidden><h2>Akhada</h2><p id="aPts"></p><div id="statList"></div><button type="button" class="big" id="aOk">Done</button></div>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="pResume">Keep playing</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pHow">How to play</button><button type="button" class="tog" id="pQuit">Leave match</button></div></div>
+    <div id="how" class="pop" hidden><h2>How to play</h2><ul id="howList"></ul><button type="button" class="big" id="howOk">Got it</button></div>
+    <div id="result" class="pop" hidden><h2 id="rT"></h2><p id="rScore" class="score"></p><ul id="rList"></ul><p id="rEarn"></p><button type="button" class="big" id="rNext"></button><div class="row"><button type="button" class="tog" id="rAgain">Play again</button><button type="button" class="tog" id="rMenu">Menu</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

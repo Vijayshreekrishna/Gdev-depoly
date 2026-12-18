@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2b632" />
+    <meta name="description" content="Free games to play in your browser, on computer or phone." />
+    <title>Dream Trilogy · Gdev Games</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231a2e'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23f2b632'/%3E%3C/svg%3E" />
+    <style>
+      :root { --sun: #f2b632; --ink: #231a2e; --paper: #fffaf0; font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--sun); }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100dvh; background: var(--sun); padding: clamp(20px, 5vw, 64px) max(clamp(16px, 5vw, 64px), env(safe-area-inset-right)) 40px max(clamp(16px, 5vw, 64px), env(safe-area-inset-left)); }
+      header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; max-width: 1280px; margin: 0 auto clamp(18px, 3vw, 34px); }
+      h1 { margin: 0; font-size: clamp(44px, 9vw, 104px); line-height: 0.95; letter-spacing: -0.03em; font-weight: 900; }
+      header p { margin: 0; font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; }
+      main { max-width: 1280px; margin: 0 auto; display: grid; gap: clamp(14px, 2vw, 26px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+      .game { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--c); color: var(--paper); text-decoration: none; transition: transform 0.18s; }
+      .game:hover { transform: translateY(-6px); }
+      .game:focus-visible { outline: 5px solid var(--ink); outline-offset: 4px; }
+      .pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: rgb(0 0 0 / 0.25); }
+      .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+      .game:hover img { transform: scale(1.05); }
+      .text { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 22px; flex: 1; }
+      .text b { font-size: clamp(25px, 2.6vw, 33px); line-height: 1.05; letter-spacing: -0.01em; }
+      .text span { font-size: 18px; line-height: 1.35; flex: 1; }
+      .text i { align-self: start; margin-top: 10px; padding: 9px 26px 10px; border-radius: 99px; background: var(--sun); color: var(--ink); font-style: normal; font-weight: 800; font-size: 19px; }
+      .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+      .strip img { height: 100%; }
+      .group .text i { background: var(--paper); }
+      .home { color: var(--ink); font-weight: 900; text-decoration: none; border-bottom: 3px solid var(--ink); }
+      .search { position: relative; max-width: 1280px; margin: 0 auto clamp(16px, 2.6vw, 28px); }
+      .search input { width: 100%; padding: 16px 52px 16px 54px; border: 4px solid var(--ink); border-radius: 18px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231a2e' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") 18px 50% / 24px no-repeat; color: var(--ink); font: inherit; font-size: clamp(18px, 2vw, 22px); font-weight: 700; outline: none; -webkit-appearance: none; appearance: none; }
+      .search input::placeholder { color: #7a6a5a; font-weight: 600; }
+      .search input:focus { box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--ink); }
+      .search input::-webkit-search-cancel-button { display: none; }
+      .search .clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 22px; font-weight: 900; cursor: pointer; }
+      .search kbd { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); padding: 2px 9px; border: 2px solid #b8a890; border-radius: 8px; color: #7a6a5a; font: 800 15px/1.3 inherit; pointer-events: none; }
+      .sugg { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 8px; list-style: none; border: 4px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 0 12px 30px rgb(0 0 0 / 0.25); max-height: min(60vh, 520px); overflow-y: auto; }
+      .sugg li { display: flex; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 12px; cursor: pointer; }
+      .sugg li[aria-selected="true"] { background: var(--sun); }
+      .sugg img, .sugg .sw { width: 72px; height: 42px; border-radius: 8px; object-fit: cover; flex: none; background: var(--c, #333); }
+      .sugg b { display: block; font-size: 19px; line-height: 1.15; } .sugg b mark { background: none; color: inherit; text-decoration: underline 3px; text-underline-offset: 3px; }
+      .sugg small { display: block; font-size: 14px; color: #6a5a4a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sugg .none { cursor: default; color: #6a5a4a; font-weight: 700; }
+      .sugg li > span { min-width: 0; }
+      .found { max-width: 1280px; margin: 0 auto 14px; font-size: 19px; font-weight: 800; }
+      [hidden] { display: none !important; }
+      @media (prefers-reduced-motion: reduce) { .game, .pic img { transition: none; } }
+    </style>
+  </head>
+  <body data-base="../">
+    <header><h1>Dream Trilogy</h1><p><a class="home" href="../">&larr; All games</a> · 3 games</p></header>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search games" autocomplete="off" spellcheck="false" role="combobox" aria-label="Search games" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false" />
+      <kbd id="slash">/</kbd><button type="button" class="clear" id="clear" aria-label="Clear search" hidden>&times;</button>
+      <ul class="sugg" id="sugg" role="listbox" aria-label="Matching games" hidden></ul>
+    </div>
+    <p class="found" id="found" aria-live="polite" hidden></p>
+    <main id="all">
+      <a class="game" href="../nindiya/" style="--c:#0e1033;color:#fffaf0">
+        <span class="pic"><img src="../nindiya/cover.jpg" alt="" loading="lazy" /></span>
+        <span class="text"><b>Nindiya</b><span>Walk on, little dreamer: an endless sleepwalk through a printed night.</span><i>Play</i></span>
+      </a>
+      <a class="game" href="../chhatri/" style="--c:#2f8f8a;color:#fffaf0">
+        <span class="pic"><img src="../chhatri/cover.jpg" alt="" loading="lazy" /></span>
+        <span class="text"><b>Chhatri</b><span>A girl, a red umbrella and a town where it never stops raining. Find the way up to the bell.</span><i>Play</i></span>
+      </a>
+      <a class="game" href="../kora/" style="--c:#ecebe6;color:#231a2e">
+        <span class="pic"><img src="../kora/cover.jpg" alt="" loading="lazy" /></span>
+        <span class="text"><b>Kora</b><span>An island drawn in charcoal. Find the seven colour birds and bring the colours home.</span><i>Play</i></span>
+      </a>
+    </main>
+    <main id="results" hidden></main>
+    <script>
+      // Search: suggestions while typing (names that start with what you typed come first), and the grid filtered
+      // to every matching game, including games that live inside a group.
+      const GAMES = [{"n":"akshar-gufa","t":"Akshar Gufa","b":"A roguelike drawn in letters: carry your diya ten floors down an old stepwell to the Jal Kalash.","c":"#05070b","k":"#fffaf0","p":"akshar-gufa/cover.jpg","g":""},{"n":"akshar-toofan","t":"Akshar Toofan","b":"An arcade storm of letters: you move only by dashing, every letter you break gives the dash back.","c":"#06050b","k":"#fffaf0","p":"akshar-toofan/cover.jpg","g":""},{"n":"akshar-yatra","t":"Akshar Yatra","b":"An endless auto-rickshaw ride through a monsoon city drawn in letters.","c":"#07080c","k":"#fffaf0","p":"akshar-yatra/cover.jpg","g":""},{"n":"apex-frequency","t":"Apex Frequency","b":"A 2D motorcycle race with a voice in your helmet.","c":"#10242e","k":"#fffaf0","p":"apex-frequency/cover.jpg","g":""},{"n":"bandar-bhagao","t":"Bandar Bhagao","b":"Monkeys are raiding the mango orchard. Build helpers to shoo them away, no monkey harmed.","c":"#2a3a22","k":"#fffaf0","p":"bandar-bhagao/cover.jpg","g":""},{"n":"carrom-corner","t":"Carrom Corner","b":"Flick the striker, pocket your coins, cover the queen.","c":"#3b2416","k":"#fffaf0","p":"carrom-corner/cover.jpg","g":""},{"n":"chai-break-cricket","t":"Chai Break Cricket","b":"Street cricket batting: time it, place it, run it.","c":"#1d1b4b","k":"#fffaf0","p":"chai-break-cricket/cover.jpg","g":""},{"n":"chhat-daud","t":"Chhat Daud","b":"A first-person rooftop run over the old city at dawn: jump, slide, vault, climb and wall-run through the marigold gates.","c":"#7a3b1c","k":"#fffaf0","p":"chhat-daud/cover.jpg","g":""},{"n":"chhatri","t":"Chhatri","b":"A girl, a red umbrella and a town where it never stops raining. Find the way up to the bell.","c":"#2f8f8a","k":"#fffaf0","p":"chhatri/cover.jpg","g":"Dream Trilogy"},{"n":"chhaya","t":"Chhaya","b":"Nani's shadow stories: turn a jumble of things in front of the lamp until its shadow becomes the picture.","c":"#1a1230","k":"#fffaf0","p":"chhaya/cover.jpg","g":""},{"n":"chowk-jam","t":"Chowk Jam","b":"A rush-hour puzzle: tap the autos out in the right order.","c":"#d8341e","k":"#fffaf0","p":"chowk-jam/cover.jpg","g":""},{"n":"coast-road","t":"Coast Road","b":"Surf the sunset swell along the sea cliffs. Some channels only look open.","c":"#2c3a33","k":"#fffaf0","p":"coast-road/cover.jpg","g":"Endless Rides"},{"n":"dabba","t":"Dabba","b":"Draw the routes. Every tiffin on its desk by lunch.","c":"#3b2f2a","k":"#fffaf0","p":"dabba/cover.jpg","g":""},{"n":"desert-highway","t":"Desert Highway","b":"Sandboard the dunes ahead of a dust storm. Some water is only a mirage.","c":"#2c3a33","k":"#fffaf0","p":"desert-highway/cover.jpg","g":"Endless Rides"},{"n":"dhol-dhamak","t":"Dhol Dhamak","b":"Throw dandiya sticks into a spinning festival drum. Every hit plays a beat. Touch another stick and it's over.","c":"#1b1440","k":"#fffaf0","p":"dhol-dhamak/cover.jpg","g":""},{"n":"gatka","t":"Gatka","b":"Stick and shield. Read the blow, parry, strike back.","c":"#2a1a12","k":"#fffaf0","p":"gatka/cover.jpg","g":""},{"n":"ghat-road-rally","t":"Ghat Road Rally","b":"Drive an auto rickshaw up hill roads without flipping.","c":"#2f5d3a","k":"#fffaf0","p":"ghat-road-rally/cover.jpg","g":""},{"n":"gulel","t":"Gulel","b":"Pull back, let fly, break every dahi handi.","c":"#3a2414","k":"#fffaf0","p":"gulel/cover.jpg","g":""},{"n":"high-pass","t":"High Pass","b":"Ride the mountain wind as a golden eagle at dawn. Some gaps in the clouds are only cliffs.","c":"#2c3a33","k":"#fffaf0","p":"high-pass/cover.jpg","g":"Endless Rides"},{"n":"ink-anda","t":"Ink & Anda","b":"Draw ink lines and let the egg roll home. Land too hard and it cracks: 20 notebook pages of drawing puzzles.","c":"#2f3bb8","k":"#fffaf0","p":"ink-anda/cover.jpg","g":""},{"n":"jugnu-raat","t":"Jugnu Raat","b":"Carry a lantern through a monsoon night: walk, gather fireflies, pick your lights and hold the shadows off until dawn.","c":"#1a1f3a","k":"#fffaf0","p":"jugnu-raat/cover.jpg","g":""},{"n":"kaanta","t":"Kaanta","b":"Cast, strike and land the fish of four waters.","c":"#22324a","k":"#fffaf0","p":"kaanta/cover.jpg","g":""},{"n":"kora","t":"Kora","b":"An island drawn in charcoal. Find the seven colour birds and bring the colours home.","c":"#ecebe6","k":"#231a2e","p":"kora/cover.jpg","g":"Dream Trilogy"},{"n":"kumhar","t":"Kumhar","b":"Throw pots on a stone wheel, paint them as they spin, fire them in the kiln, and fill the village's orders before Diwali.","c":"#2a1b14","k":"#fffaf0","p":"kumhar/cover.jpg","g":""},{"n":"laal-mitti","t":"Laal Mitti","b":"A kushti deck-builder: climb the dangal circuit from the village fair to the state championship.","c":"#5a1a0c","k":"#fffaf0","p":"laal-mitti/cover.jpg","g":""},{"n":"lattu","t":"Lattu","b":"A spinning top and a string of numbered beads. Fire every bead in without two ever touching.","c":"#f6e3c6","k":"#231a2e","p":"lattu/cover.jpg","g":""},{"n":"maya-marg","t":"Maya Marg","b":"An endless ride through dreamlands where one bridge is real, mirages have no shadows and some tunnels are only paint.","c":"#2f66b8","k":"#fffaf0","p":"maya-marg/cover.jpg","g":"Endless Rides"},{"n":"mithai-jar","t":"Mithai Jar","b":"Drop Indian sweets into a jar; two of the same merge into a bigger one.","c":"#b0306a","k":"#fffaf0","p":"mithai-jar/cover.jpg","g":""},{"n":"monsoon-ghat","t":"Monsoon Ghat","b":"A paper boat's journey down an endless monsoon stream.","c":"#2c3a33","k":"#fffaf0","p":"monsoon-ghat/cover.jpg","g":"Endless Rides"},{"n":"murmur","t":"Murmur","b":"Lead a murmuration of starlings through the evening sky: hold to pack tight, let go to spread wide.","c":"#5d6fa3","k":"#fffaf0","p":"murmur/cover.jpg","g":""},{"n":"nasty-director","t":"The Nasty Director","b":"A troll platformer on a theatre stage.","c":"#2a0c16","k":"#fffaf0","p":"nasty-director/cover.jpg","g":""},{"n":"night-city-rain","t":"Night City Rain","b":"A paper kite loose over a rainy city at night. Some streets are only reflections.","c":"#2c3a33","k":"#fffaf0","p":"night-city-rain/cover.jpg","g":"Endless Rides"},{"n":"nindiya","t":"Nindiya","b":"Walk on, little dreamer: an endless sleepwalk through a printed night.","c":"#0e1033","k":"#fffaf0","p":"nindiya/cover.jpg","g":"Dream Trilogy"},{"n":"nishana","t":"Nishana","b":"A night at the mela shooting stall: shatter clay pots, topple tin-can pyramids, burst bottles and balloons. Every cork counts.","c":"#4a0610","k":"#fffaf0","p":"nishana/cover.jpg","g":""},{"n":"nugget-nook","t":"Nugget Nook","b":"Dig for gold and diamonds through 30 underground levels.","c":"#2c1a14","k":"#fffaf0","p":"nugget-nook/cover.jpg","g":""},{"n":"pakad","t":"Pakad","b":"Village kabaddi: hold your breath, raid, tag and get home.","c":"#5a1e0c","k":"#fffaf0","p":"pakad/cover.jpg","g":""},{"n":"patang","t":"Patang","b":"Kite fighting over the rooftops: one finger, hold to pull, cross strings and cut the sky clear.","c":"#e98a5a","k":"#231a2e","p":"patang/cover.jpg","g":""},{"n":"phir-se","t":"Phir Se","b":"A time-echo puzzle: work with your past selves.","c":"#1c0f08","k":"#fffaf0","p":"phir-se/cover.jpg","g":""},{"n":"pothole-party","t":"Pothole Party","b":"Be the hungriest pothole in town. Swallow everything.","c":"#24304a","k":"#fffaf0","p":"pothole-party/cover.jpg","g":""},{"n":"raga-tiles","t":"Raga Tiles","b":"Tap the falling tiles to play Indian tunes.","c":"#2a1d4a","k":"#fffaf0","p":"raga-tiles/cover.jpg","g":""},{"n":"rang-raider","t":"Rang Raider","b":"Sneak up on the guards and splash them with Holi colours.","c":"#3a1f2a","k":"#fffaf0","p":"rang-raider/cover.jpg","g":""},{"n":"rangoli-blocks","t":"Rangoli Blocks","b":"A block puzzle drawn like a rangoli.","c":"#2a0814","k":"#fffaf0","p":"rangoli-blocks/cover.jpg","g":""},{"n":"rasayan","t":"Rasayan","b":"A living falling-sand alchemy puzzle.","c":"#0c0a1c","k":"#fffaf0","p":"rasayan/cover.jpg","g":""},{"n":"suraj-darpan","t":"Suraj Darpan","b":"A light puzzle at sunset: steer sunbeams with mirrors to light every diya in its colour.","c":"#140a06","k":"#fffaf0","p":"suraj-darpan/cover.jpg","g":""},{"n":"talkies","t":"Talkies","b":"A 3D pinball table in an old single-screen cinema: film four scenes, Interval multiball, the Climax.","c":"#3a0612","k":"#fffaf0","p":"talkies/cover.jpg","g":""},{"n":"tapri","t":"Tapri","b":"Run a roadside chai stall: brew, serve the rush, save up for a real shop.","c":"#2a160c","k":"#fffaf0","p":"tapri/cover.jpg","g":""}], base = document.body.dataset.base;
+      const $ = (id) => document.getElementById(id), q = $('q'), sugg = $('sugg'), all = $('all'), results = $('results'), found = $('found');
+      const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      const esc = (x) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      for (const g of GAMES) { g.nt = norm(g.t); g.words = g.nt.split(' '); g.rest = norm(g.n + ' ' + g.g); g.nb = norm(g.b); }
+      /** lower is better; Infinity = no match */
+      function score(g, w) {
+        const flat = g.nt.replace(/ /g, '');
+        if (g.nt.startsWith(w) || flat.startsWith(w.replace(/ /g, ''))) return 0;
+        if (g.words.some((x) => x.startsWith(w))) return 1;
+        if (w.length < 2) return Infinity; // one letter: only names (or a word in them) starting with it
+        if (g.nt.includes(w)) return 2;
+        if (g.rest.includes(w)) return 3;
+        if (w.length >= 3 && w.split(' ').every((p) => g.nb.includes(p))) return 4;
+        if (w.length >= 3) { let i = 0; for (const ch of flat) if (ch === w[i]) i++; if (i >= w.replace(/ /g, '').length) return 5; } // letters in order: "nsty" finds Nasty
+        return Infinity;
+      }
+      function find(text) { const w = norm(text); if (!w) return []; return GAMES.map((g) => ({ g, s: score(g, w) })).filter((x) => x.s < Infinity).sort((a, b) => a.s - b.s || a.g.t.localeCompare(b.g.t)).map((x) => x.g); }
+      function mark(t, text) { const w = text.trim().toLowerCase(), i = w ? t.toLowerCase().indexOf(w) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + w.length)) + '</mark>' + esc(t.slice(i + w.length)); }
+      let list = [], at = -1;
+      function select(i) { at = i; [...sugg.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === i))); const li = sugg.children[i]; if (li) { li.scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', li.id); } else q.removeAttribute('aria-activedescendant'); }
+      const open = (yes) => { sugg.hidden = !yes; q.setAttribute('aria-expanded', String(yes)); };
+      const go = (g) => { location.href = base + g.n + '/'; };
+      function update() {
+        const text = q.value; list = find(text); const on = !!text.trim();
+        $('clear').hidden = !q.value; $('slash').hidden = !!q.value;
+        sugg.innerHTML = list.slice(0, 8).map((g, i) => '<li role="option" id="s' + i + '" aria-selected="false" style="--c:' + esc(g.c) + '">' + (g.p ? '<img src="' + base + esc(g.p) + '" alt="" />' : '<i class="sw"></i>') + '<span><b>' + mark(g.t, text) + '</b><small>' + esc(g.g ? g.g + ' · ' + g.b : g.b) + '</small></span></li>').join('') || (on ? '<li class="none">No game called that yet</li>' : '');
+        [...sugg.querySelectorAll('li[role=option]')].forEach((li, i) => { li.addEventListener('pointerdown', (e) => e.preventDefault()); li.addEventListener('click', () => go(list[i])); li.addEventListener('pointermove', () => select(i)); });
+        open(on && document.activeElement === q); select(-1);
+        all.hidden = on; results.hidden = !on; found.hidden = !on;
+        found.textContent = list.length === 1 ? '1 game' : list.length + ' games';
+        results.innerHTML = list.map((g) => '<a class="game" href="' + base + g.n + '/" style="--c:' + esc(g.c) + ';color:' + g.k + '"><span class="pic">' + (g.p ? '<img src="' + base + esc(g.p) + '" alt="" loading="lazy" />' : '') + '</span><span class="text"><b>' + esc(g.t) + '</b><span>' + esc(g.b) + '</span><i>Play</i></span></a>').join('');
+      }
+      q.addEventListener('input', update);
+      q.addEventListener('focus', () => { if (q.value.trim()) open(true); });
+      q.addEventListener('blur', () => open(false));
+      q.addEventListener('keydown', (e) => {
+        const n = Math.min(8, list.length);
+        if (e.key === 'ArrowDown' && n) { e.preventDefault(); open(true); select((at + 1) % n); }
+        else if (e.key === 'ArrowUp' && n) { e.preventDefault(); select(at <= 0 ? n - 1 : at - 1); }
+        else if (e.key === 'Enter' && list.length) { e.preventDefault(); go(list[at >= 0 ? at : 0]); }
+        else if (e.key === 'Escape') { if (!sugg.hidden) open(false); else { q.value = ''; update(); } }
+      });
+      $('clear').addEventListener('click', () => { q.value = ''; update(); q.focus(); });
+      document.addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q && !e.ctrlKey && !e.metaKey) { e.preventDefault(); q.focus(); } });
+      addEventListener('pageshow', () => { if (q.value) update(); }); // coming back with Back keeps the search
+    </script>
+  </body>
+</html>

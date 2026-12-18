@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a1d4a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Raga Tiles</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-ETpSNnB5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index--L_BSGUC.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <i id="bar"><u></u></i>
+      <div id="lives"></div>
+      <div id="scoreBox"><b id="hScore">0</b><span id="hCombo"></span><em id="hq"></em></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="Song info">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <div id="call"></div>
+      <div id="keys"></div>
+    </div>
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card"><h1>Raga<br />Tiles</h1>
+        <p>Tap the falling tiles. Play the tune.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="bEndless">Endless</button><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="how" id="how"></p></div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>Pick a song</h2><span id="total"></span></header><div class="worlds" id="worlds"></div></div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep playing</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pMap">Songs</button></div></div>
+    <div id="info" class="pop" hidden><h2 id="iT"></h2><p id="iGoal"></p><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="win" class="pop" hidden><h2 id="wT"></h2><div class="starline" id="wS"></div><p id="wP"></p><button type="button" class="big" id="next"></button><div class="row"><button type="button" class="tog" id="wRetry">Again</button><button type="button" class="tog" id="wMap">Songs</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

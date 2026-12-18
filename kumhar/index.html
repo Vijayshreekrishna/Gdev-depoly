@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a1b14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Kumhar: throw pots on a stone wheel, paint them as they spin, fire them in the kiln, and fill your village's orders before Diwali." />
+    <title>Kumhar</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-DOSx9eB-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-po6OPi8q.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><p>Wetting the clay<i>…</i></p></div>
+    <div id="hud" hidden>
+      <div class="chip" id="order"><small id="oWho"></small><b id="oAsk"></b><span id="oPaint"></span><em id="oFit"></em></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tip" hidden><p id="tipText"></p><button type="button" id="tipOk">Got it</button></div>
+      <div id="bar">
+        <section id="pCentre" class="panel" hidden>
+          <div class="ring"><i id="cRing"></i><span>Hold on the clay</span></div>
+          <button type="button" class="act hold" id="bCentre">Hold to centre</button>
+        </section>
+        <section id="pShape" class="panel" hidden>
+          <div class="seg" id="tools"><button type="button" data-tool="finger" class="on">Fingers</button><button type="button" data-tool="rib">Rib</button></div>
+          <label class="speed"><span>Wheel</span><input id="speed" type="range" min="0" max="100" value="60" aria-label="Wheel speed" /></label>
+          <button type="button" class="act" id="bCut">Cut it free</button>
+        </section>
+        <section id="pPaint" class="panel" hidden>
+          <div class="swatches" id="swatches"></div>
+          <div class="seg" id="brushes"><button type="button" data-b="line" class="on">Line</button><button type="button" data-b="band">Band</button><button type="button" data-b="dots">Dots</button></div>
+          <button type="button" class="mini" id="bWipe">Wipe</button>
+          <button type="button" class="act" id="bPainted">Done</button>
+        </section>
+        <section id="pKiln" class="panel" hidden>
+          <div class="gauge" aria-hidden="true"><i id="kZone"></i><b id="kNeedle"></b><span>heat</span></div>
+          <div class="kbar" aria-hidden="true"><i id="kDone"></i><span id="kWord">Firing</span></div>
+          <button type="button" class="act hold" id="bFan">Hold to fan the fire</button>
+        </section>
+      </div>
+      <div id="keys"></div>
+    </div>
+
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card">
+        <h1>Kumhar</h1>
+        <p class="tag">Throw it on the wheel. Paint it as it spins. Fire it in the kiln.</p>
+        <button type="button" class="big" id="tPlay">Open the workshop</button>
+        <p class="sub" id="tSeason"></p>
+        <div class="row"><button type="button" class="tog alt" id="tDaily">Today's commission</button><button type="button" class="tog alt" id="tFree">Free wheel</button></div>
+        <div class="row"><button type="button" class="tog" id="tHow">How to play</button><button type="button" class="tog" id="tMusic">Music</button><button type="button" class="tog" id="tSfx">Sounds</button><button type="button" class="tog" id="tFull">Full screen</button></div>
+        <p class="shelfn" id="tShelf"></p>
+      </div>
+    </main>
+
+    <section id="dayCard" class="pop" hidden>
+      <small class="kick" id="dKick"></small>
+      <h2 id="dTitle"></h2>
+      <ul class="orders" id="dList"></ul>
+      <button type="button" class="big" id="dGo">Start</button>
+    </section>
+
+    <section id="custCard" class="pop" hidden>
+      <div class="who"><i id="cFace"></i><div><b id="cName"></b><small id="cRole"></small></div></div>
+      <p class="say" id="cSay"></p>
+      <p class="wants"><b id="cWant"></b><span id="cPaintW"></span></p>
+      <button type="button" class="big" id="cGo">To the wheel</button>
+    </section>
+
+    <section id="result" class="pop" hidden>
+      <small class="kick" id="rKick"></small>
+      <h2 id="rTitle"></h2>
+      <div class="marigolds" id="rFlowers" aria-label=""></div>
+      <dl class="grades"><div><dt>Shape</dt><dd id="rShape"></dd></div><div id="rPaintRow"><dt>Paint</dt><dd id="rPaint"></dd></div><div><dt>Fire</dt><dd id="rFire"></dd></div></dl>
+      <p class="say" id="rSay"></p>
+      <p class="money" id="rMoney"></p>
+      <div class="row rrow"><button type="button" class="tog alt" id="rShelf">Keep on my shelf</button><button type="button" class="tog" id="rAgain">Make it again</button><button type="button" class="big" id="rNext">Next</button></div>
+    </section>
+
+    <section id="evening" class="pop wide-pop" hidden>
+      <small class="kick" id="eKick"></small>
+      <h2>Evening bazaar</h2>
+      <p id="eSum"></p>
+      <div class="goal"><i id="eGoal"></i><span id="eGoalW"></span></div>
+      <div class="shop" id="shop"></div>
+      <button type="button" class="big" id="eNext">Next day</button>
+    </section>
+
+    <section id="freePick" class="pop wide-pop" hidden>
+      <h2>Free wheel</h2>
+      <p>Pick an outline to follow, or none and make whatever you like.</p>
+      <div class="picks" id="picks"></div>
+      <button type="button" class="tog" id="fBack">Back</button>
+    </section>
+
+    <section id="pause" class="pop" hidden>
+      <h2>Paused</h2>
+      <button type="button" class="big" id="pResume">Resume</button>
+      <div class="row"><button type="button" class="tog" id="pRestart">Start this pot again</button><button type="button" class="tog" id="pTitle">Title</button></div>
+    </section>
+
+    <section id="how" class="pop" hidden>
+      <h2>How to throw a pot</h2>
+      <ul id="howList"></ul>
+      <button type="button" class="big" id="howOk">Got it</button>
+    </section>
+
+    <section id="end" class="pop" hidden>
+      <small class="kick">Diwali</small>
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <button type="button" class="big" id="endOk">Back to the workshop</button>
+    </section>
+    <div id="coins" aria-hidden="true"></div>
+    <div id="wipe"></div>
+  </body>
+</html>

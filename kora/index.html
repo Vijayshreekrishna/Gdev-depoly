@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#ecebe6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="An island drawn in charcoal. Find the seven colour birds and bring the colours home." />
+    <title>Kora</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CU9ZNhE8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-M4UXNPAP.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="score" class="chip"><b id="hArea">The Meadow</b><span><i id="hFeath">0</i> feathers</span></div>
+      <div id="birds" class="chip" aria-label="Birds home"></div>
+      <div class="tools"><button type="button" id="bMap" aria-label="Map">&#9638;</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="call"></div>
+      <div id="tip" hidden></div>
+      <div id="keys"></div>
+      <div id="pads"><div id="stick"><span id="knob"></span></div><button type="button" id="bCall" aria-label="Call the birds">Call</button><button type="button" id="bJump" aria-label="Jump">Jump</button></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../dream-trilogy/" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">Dream Trilogy</a>
+      <div class="card big-card">
+        <p class="eyebrow">a calm walk on a blank island</p>
+        <h1>Kora</h1>
+        <p class="lede">The island lost its colours when the birds flew away. Wander, listen, and call them home, one by one.</p>
+        <div class="row"><button type="button" class="big" id="play">Wander</button><button type="button" class="big alt" id="cont" hidden>Continue</button></div>
+        <p class="best" id="best"></p>
+        <p class="how" id="how"></p>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button><button type="button" class="tog" id="tCalm"></button></div>
+      </div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Resting</h2><canvas id="islandMap" width="360" height="360" aria-label="Map of the island"></canvas><p class="mapkey" id="mapKey"></p><button type="button" class="big" id="resume">Keep wandering</button><div class="row"><button type="button" class="tog" id="pHome">Home</button></div></div>
+    <div id="info" class="pop" hidden><h2>How to wander</h2><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="over" class="pop" hidden><h2>The island is in colour</h2><p class="score" id="oScore"></p><ul class="stats" id="oStats"></ul><button type="button" class="big" id="again">Keep wandering</button><div class="row"><button type="button" class="tog" id="oNew">Start again</button><button type="button" class="tog" id="oHome">Home</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

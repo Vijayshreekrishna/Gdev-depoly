@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#5d6fa3" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Lead a murmuration of starlings through the evening sky: hold to pack tight, let go to spread wide." />
+    <title>Murmur</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index--Y1pKA8A.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-LsRiv7g6.css">
+  </head>
+  <body>
+    <canvas id="sky"></canvas>
+    <div id="hud" hidden>
+      <div class="chip" id="flock"><b id="hBirds">40</b><span>birds</span></div>
+      <div class="chip" id="dist"><b id="hScore">0</b><span id="hSky">Late afternoon · 0 m</span></div>
+      <button type="button" id="bPause" aria-label="Pause">&#10073;&#10073;</button>
+      <div id="tip" hidden></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a flock of starlings, one evening</p>
+        <h1>Murmur</h1>
+        <p class="lede"><b>Hold</b> and the flock packs tight and follows you: through gaps, past hawks. <b>Let go</b> and it spreads wide to gather lone birds. Every bird lost is gone.</p>
+        <button type="button" class="big" id="play">Fly</button>
+        <p class="best" id="best"></p>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep flying</button><div class="row"><button type="button" class="tog" id="pRetry">Start over</button><button type="button" class="tog" id="pHome">Home</button></div></div>
+    <div id="over" class="pop" hidden><h2>The sky is empty</h2><p class="score" id="oScore"></p><ul class="stats" id="oStats"></ul><button type="button" class="big" id="again">Fly again</button><div class="row"><button type="button" class="tog" id="oHome">Home</button></div></div>
+  </body>
+</html>

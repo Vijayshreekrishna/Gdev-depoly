@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#4a0610" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A night at the mela shooting stall: shatter clay pots, topple tin-can pyramids, burst bottles and balloons with a cork rifle. Every cork counts." />
+    <title>Nishana</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-neWX3K_0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B2fEASCE.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><p>Lighting up the mela<i>…</i></p><div class="track"><div id="loadBar"></div></div></div>
+    <div id="cross" aria-hidden="true" hidden><i></i></div>
+    <div id="hud" hidden>
+      <div id="round" class="chip"><b id="hName"></b><span id="hLeft"></span></div>
+      <div id="corks" aria-label="Corks left"><span id="cIcons"></span><b id="cN"></b></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tip" hidden></div>
+      <div id="call"></div>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card">
+        <p class="eyebrow">A night at the mela</p>
+        <h1>Nishana</h1>
+        <p class="lede">Step up to the shooting stall. Shatter clay pots, topple tin-can pyramids, burst bottles and balloons. Every cork counts.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="how" id="how"></p>
+      </div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>Pick a round</h2><span id="total"></span></header><button type="button" class="daily" id="daily"><b>Today's stall</b><span id="dSub"></span><i id="dStreak"></i></button><div class="worlds" id="worlds"></div><p class="soon">More stalls coming: the bottle stall, the duck gallery, the balloon wall.</p></div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep shooting</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pMap">Rounds</button></div></div>
+    <div id="info" class="pop" hidden><h2 id="iT"></h2><p id="iGoal"></p><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="win" class="pop" hidden><h2 id="wT"></h2><div class="starline" id="wS"></div><p id="wP"></p><p class="prize" id="wPrize"></p><button type="button" class="big" id="next"></button><div class="row"><button type="button" class="tog" id="wRetry">Again</button><button type="button" class="tog" id="wMap">Rounds</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>
