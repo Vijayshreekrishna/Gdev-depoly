@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a3a22" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Monkeys are raiding the mango orchard. Build slingshots, drummers, water jets and crackers to shoo them away, no monkey harmed." />
+    <title>Bandar Bhagao</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-BDgXHbpN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CqjcMfhu.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+        <span class="chip" title="Mangoes left"><i class="mango"></i><b id="hLives">20</b></span>
+        <span class="chip" title="Coins"><i class="coin"></i><b id="hCoins">0</b></span>
+        <span class="chip" title="Wave"><small>wave</small><b id="hWave">0/0</b></span>
+        <button type="button" class="hb" id="bSpeed" aria-label="Game speed">1×</button>
+      </div>
+      <button type="button" id="bCall">Send monkeys</button>
+      <div id="ring" hidden></div>
+      <div id="info" hidden></div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a village tower defense</p>
+        <h1>Bandar<br />Bhagao</h1>
+        <p class="lede">Monkeys are raiding the mango orchard! Build <b>helpers</b> on the stone spots to scare them off before they reach the basket. No monkey is harmed.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="maps" class="screen" hidden>
+      <div class="card wide">
+        <h2>Places</h2>
+        <p class="sub">Keep 18 or more mangoes for ★★★, 10 or more for ★★.</p>
+        <div class="list" id="mapList"></div>
+        <div class="row"><button type="button" class="tog" id="mBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pRestart">Restart</button><button type="button" class="tog" id="pMaps">Places</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead"></h2>
+        <p class="stars" id="rStars"></p>
+        <p class="sub" id="rText"></p>
+        <button type="button" class="big" id="rMain">Next place</button>
+        <div class="row"><button type="button" class="tog" id="rRetry">Play again</button><button type="button" class="tog" id="rMaps">Places</button></div>
+      </div>
+    </div>
+  </body>
+</html>

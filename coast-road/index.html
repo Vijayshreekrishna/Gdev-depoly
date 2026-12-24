@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#14303a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Surf the sunset swell along the sea cliffs. Some channels only look open." />
+    <title>Coast Road</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-DqrUZX7t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-G2O0_5Ul.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><p>Waxing the board<i>…</i></p><div class="track"><div id="loadBar"></div></div></div>
+    <div id="hud" hidden>
+      <div id="score" class="chip"><b id="hDist">0 m</b><span><i id="hPetal">0</i> hibiscus</span></div>
+      <div id="soak" class="chip" aria-label="How worn out the surfer is"><span id="hSoak" class="meter"></span><em id="hSoakN">0%</em></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="call"></div>
+      <div id="tip" hidden></div>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../endless-rides/" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">Endless Rides</a>
+      <div class="brand"><span class="mark"></span>Coast Road</div>
+      <div class="card big-card">
+        <p class="eyebrow"><i></i>A surfer's sunset run</p>
+        <h1>Coast <em>Road</em><span>.</span></h1>
+        <p class="lede">Surf the sunset swell along the sea cliffs. Some channels only look open.</p>
+        <button type="button" class="big" id="play"><span class="face"></span>Paddle out</button>
+        <p class="best" id="best"></p>
+        <p class="how" id="how"></p>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button><button type="button" class="tog" id="tCalm"></button></div>
+      </div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep surfing</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pHome">Home</button></div></div>
+    <div id="info" class="pop" hidden><h2>How to surf</h2><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="over" class="pop" hidden><h2 id="oT">Wiped out</h2><p class="score" id="oScore"></p><ul class="stats" id="oStats"></ul><button type="button" class="big" id="again">Surf again</button><div class="row"><button type="button" class="tog" id="oHome">Home</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1a1430" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A paper kite loose over a rainy city at night. Some streets are only reflections." />
+    <title>Night City Rain</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-BWS0aXDN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cr6aG4iM.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><p>Tying the string<i>…</i></p><div class="track"><div id="loadBar"></div></div></div>
+    <div id="hud" hidden>
+      <div id="score" class="chip"><b id="hDist">0 m</b><span><i id="hPetal">0</i> lanterns</span></div>
+      <div id="soak" class="chip" aria-label="How wet the kite is"><span id="hSoak" class="meter"></span><em id="hSoakN">0%</em></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="call"></div>
+      <div id="tip" hidden></div>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../endless-rides/" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">Endless Rides</a>
+      <div class="brand"><span class="mark"></span>Night City Rain</div>
+      <div class="card big-card">
+        <p class="eyebrow"><i></i>A paper kite's night flight</p>
+        <h1>Night City <em>Rain</em><span>.</span></h1>
+        <p class="lede">A paper kite loose over a rainy city at night. Some streets are only reflections.</p>
+        <button type="button" class="big" id="play"><span class="face"></span>Let it fly</button>
+        <p class="best" id="best"></p>
+        <p class="how" id="how"></p>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button><button type="button" class="tog" id="tCalm"></button></div>
+      </div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep flying</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pHome">Home</button></div></div>
+    <div id="info" class="pop" hidden><h2>How to fly</h2><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="over" class="pop" hidden><h2 id="oT">The kite comes down</h2><p class="score" id="oScore"></p><ul class="stats" id="oStats"></ul><button type="button" class="big" id="again">Fly again</button><div class="row"><button type="button" class="tog" id="oHome">Home</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

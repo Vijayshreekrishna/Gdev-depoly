@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#b0306a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Drop Indian sweets into a glass jar. Two of the same merge into a bigger one: climb from Mishri to the Mithai Thali before the jar overflows." />
+    <title>Mithai Jar</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CUYhPwjZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DYdOvWgg.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+        <span class="chip" title="Score"><small>score</small><b id="hScore">0</b></span>
+        <span class="chip" id="cGoal" title="Goal"><canvas id="goalC" width="56" height="56"></canvas><b id="hGoal"></b></span>
+        <span class="chip" id="cGoal2" title="Cups left" hidden><canvas id="goalC2" width="56" height="56"></canvas><b id="hGoal2"></b></span>
+        <span class="chip" id="cDrops" title="Drops left"><small>drops</small><b id="hDrops"></b></span>
+        <span class="chip" id="cTime" title="Time left" hidden><b id="hTime"></b></span>
+        <span class="chip" title="Next sweet"><small>next</small><canvas id="nextC" width="64" height="64"></canvas></span>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <h1>Mithai<br />Jar</h1>
+        <button type="button" class="big" id="bOrders">Play</button>
+        <div class="row"><button type="button" class="daily" id="bDaily"><b>Today's order</b><span id="dSub"></span></button></div>
+        <div class="row"><button type="button" class="big alt" id="bClassic">Classic jar</button></div>
+        <p class="sub best" id="tBest"></p>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="orders" class="screen" hidden>
+      <div class="card wide">
+        <h2>Orders <small id="oStars"></small></h2>
+        <div class="shops" id="orderList"></div>
+        <div class="row"><button type="button" class="tog" id="oBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pRestart">Restart</button><button type="button" class="tog" id="pMenu">Menu</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead"></h2>
+        <p class="stars" id="rStars"></p>
+        <p class="sub" id="rText"></p>
+        <button type="button" class="big" id="rMain">Next order</button>
+        <div class="row"><button type="button" class="tog" id="rRetry">Play again</button><button type="button" class="tog" id="rMenu">Menu</button></div>
+      </div>
+    </div>
+  </body>
+</html>

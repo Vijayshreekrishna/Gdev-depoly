@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2f8f8a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A girl, a red umbrella and a town where it never stops raining. Find the way up to the bell." />
+    <title>Chhatri</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-DxcoJ-1u.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DolBitPE.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="score" class="chip"><b id="hRegion">Rooftops</b><span id="hSub"><i id="hBoats">0</i> ⛵</span></div>
+      <div id="abil" class="chip" aria-label="Umbrella tricks found"><i data-a="float" title="Float"></i><i data-a="dash" title="Gust dash"></i><i data-a="updraft" title="Updraft"></i></div>
+      <div class="tools"><button type="button" id="bMap" aria-label="Map">&#9638;</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="call"></div>
+      <div id="tip" hidden></div>
+      <div id="keys"></div>
+      <div id="pads"><div id="stick"><span id="knob"></span></div><button type="button" id="bDash" aria-label="Gust dash" hidden>Dash</button><button type="button" id="bJump" aria-label="Jump">Jump</button></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../dream-trilogy/" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">Dream Trilogy</a>
+      <div class="card big-card">
+        <h1>Chhatri</h1>
+        <div class="row"><button type="button" class="big" id="play">Runs</button><button type="button" class="big alt" id="bJourney">Journey</button></div>
+        <button type="button" class="daily" id="bDaily">Today's run <small id="dSub"></small></button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button><button type="button" class="tog" id="tCalm"></button></div>
+      </div>
+    </main>
+    <main id="runs" class="screen" hidden>
+      <div class="card big-card wide"><h2>Runs <small id="rStars"></small></h2><div id="rList"></div><div class="row"><button type="button" class="tog" id="rBack">Back</button></div></div>
+    </main>
+    <main id="journey" class="screen" hidden>
+      <div class="card big-card"><h2>Journey</h2><p class="best" id="best"></p><div class="row"><button type="button" class="big alt" id="cont" hidden>Continue</button><button type="button" class="big" id="jNew">Begin</button></div><div class="row"><button type="button" class="tog" id="jBack">Back</button></div></div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><canvas id="townMap" width="480" height="300" aria-label="Map of the town"></canvas><p class="mapkey" id="mapKey"></p><button type="button" class="big" id="resume">Resume</button><div class="row"><button type="button" class="tog" id="pLamp">Last lamp</button><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pHome">Menu</button></div></div>
+    <div id="info" class="pop" hidden><h2>How</h2><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="over" class="pop" hidden><h2 id="oHead">The rain stops</h2><p class="score" id="oScore"></p><ul class="stats" id="oStats"></ul><button type="button" class="big" id="again">Walk the dry town</button><div class="row"><button type="button" class="tog" id="oNew">Again</button><button type="button" class="tog" id="oHome">Menu</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

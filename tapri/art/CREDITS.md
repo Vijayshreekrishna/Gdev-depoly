@@ -1,0 +1,39 @@
+# Asset credits
+
+Textures and models from [Poly Haven](https://polyhaven.com), released under CC0 (public domain).
+
+- yellow_plaster: https://polyhaven.com/a/yellow_plaster
+- blue_plaster_weathered: https://polyhaven.com/a/blue_plaster_weathered
+- red_plaster_weathered: https://polyhaven.com/a/red_plaster_weathered
+- peeling_painted_wall: https://polyhaven.com/a/peeling_painted_wall
+- painted_plaster_wall: https://polyhaven.com/a/painted_plaster_wall
+- white_plaster_rough_01: https://polyhaven.com/a/white_plaster_rough_01
+- painted_metal_shutter: https://polyhaven.com/a/painted_metal_shutter
+- rusty_metal_shutter: https://polyhaven.com/a/rusty_metal_shutter
+- worn_asphalt: https://polyhaven.com/a/worn_asphalt
+- concrete_pavement: https://polyhaven.com/a/concrete_pavement
+- wood_table_worn: https://polyhaven.com/a/wood_table_worn
+- weathered_planks: https://polyhaven.com/a/weathered_planks
+- corrugated_iron: https://polyhaven.com/a/corrugated_iron
+- denim_fabric: https://polyhaven.com/a/denim_fabric
+- fabric_pattern_05: https://polyhaven.com/a/fabric_pattern_05
+- fabric_pattern_07: https://polyhaven.com/a/fabric_pattern_07
+- terry_cloth: https://polyhaven.com/a/terry_cloth
+- clay_plaster: https://polyhaven.com/a/clay_plaster
+- concrete_wall_004: https://polyhaven.com/a/concrete_wall_004
+- rough_concrete: https://polyhaven.com/a/rough_concrete
+- plastic_monobloc_chair_01: https://polyhaven.com/a/plastic_monobloc_chair_01
+- plastic_crate_01: https://polyhaven.com/a/plastic_crate_01
+- propane_tank: https://polyhaven.com/a/propane_tank
+- metal_trash_can: https://polyhaven.com/a/metal_trash_can
+- wicker_basket_01: https://polyhaven.com/a/wicker_basket_01
+- pot_enamel_01: https://polyhaven.com/a/pot_enamel_01
+- metal_jug: https://polyhaven.com/a/metal_jug
+- lightbulb_01: https://polyhaven.com/a/lightbulb_01
+- portable_cassette_player: https://polyhaven.com/a/portable_cassette_player
+- wooden_crate_01: https://polyhaven.com/a/wooden_crate_01
+- folding_wooden_stool: https://polyhaven.com/a/folding_wooden_stool
+- street_lamp_01: https://polyhaven.com/a/street_lamp_01
+- utility_box_01: https://polyhaven.com/a/utility_box_01
+- potted_plant_01: https://polyhaven.com/a/potted_plant_01
+- planter_pot_clay: https://polyhaven.com/a/planter_pot_clay

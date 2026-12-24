@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1a1f3a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Carry a lantern through a monsoon night. Shadows close in from every side: walk, gather fireflies, pick your lights and hold out until dawn." />
+    <title>Jugnu Raat</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-DcYl1yAw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNlnNTNI.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="xp"><i id="xpFill"></i></div>
+      <div class="chip" id="cLvl"><b id="hLvl">1</b><span>level</span></div>
+      <div class="chip" id="cTime"><b id="hTime">5:00</b><span id="hTimeLbl">until dawn</span></div>
+      <div class="chip" id="cKills"><b id="hKills">0</b><span>shadows</span></div>
+      <button type="button" id="bPause" aria-label="Pause">&#10073;&#10073;</button>
+      <div id="bossBar" hidden><span>Amavas, the new-moon spirit</span><i><b id="bossFill"></b></i></div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">one monsoon night, one lantern</p>
+        <h1>Jugnu Raat</h1>
+        <p class="lede">Shadows creep in from every side. <b>Walk</b> and your lights fight on their own. Gather <b>fireflies</b>, pick a gift at every level, and hold out until <b>dawn</b>.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="bShop">Bazaar <span id="shellsT"></span></button><button type="button" class="tog" id="bHow">How to play</button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="nights" class="screen" hidden>
+      <div class="card wide">
+        <h2>Choose a night</h2>
+        <div id="nightList" class="list"></div>
+        <div class="row"><button type="button" class="tog" id="nBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <main id="shop" class="screen" hidden>
+      <div class="card wide">
+        <h2>The Bazaar</h2>
+        <p class="sub">Shells buy blessings that last for every night. You have <b id="shopShells">0</b> shells.</p>
+        <div id="shopList" class="list"></div>
+        <div class="row"><button type="button" class="tog" id="sBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <main id="how" class="screen" hidden>
+      <div class="card wide">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li><b>Move:</b> <span id="howMove"></span></li>
+          <li><b>Your lights fight for you.</b> You start with the Spark Bolt; more lights and blessings come as gifts.</li>
+          <li><b>Fireflies</b> drop from every shadow. Walk near to gather them. A full bar lets you <b>pick one of three gifts</b>.</li>
+          <li><b>Chai</b> heals. <b>Shells</b> buy lasting blessings in the Bazaar.</li>
+          <li>Late in each night <b>Amavas</b>, the new-moon spirit, comes. It throws rings of ink and calls more shadows.</li>
+          <li><b>Stars:</b> one for seeing dawn, two if you also dispel Amavas, three if you never drop below half health.</li>
+        </ul>
+        <div class="row"><button type="button" class="tog" id="hBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="gift" class="pop" hidden>
+      <h2>A gift from the night</h2>
+      <p class="sub" id="giftSub">Level up! Pick one.</p>
+      <div id="giftList" class="gifts"></div>
+      <div class="row"><button type="button" class="tog" id="bReroll"></button></div>
+    </div>
+    <div id="pause" class="pop" hidden>
+      <h2>Paused</h2>
+      <p class="sub" id="pauseKit"></p>
+      <button type="button" class="big" id="resume">Keep going</button>
+      <div class="row"><button type="button" class="tog" id="pRetry">Start the night over</button><button type="button" class="tog" id="pHome">Leave the night</button></div>
+    </div>
+    <div id="over" class="pop" hidden>
+      <h2 id="oHead">Dawn!</h2>
+      <p class="stars" id="oStars"></p>
+      <ul class="stats" id="oStats"></ul>
+      <button type="button" class="big" id="oNext">Next night</button>
+      <div class="row"><button type="button" class="tog" id="oAgain">Play again</button><button type="button" class="tog" id="oShop">Bazaar</button><button type="button" class="tog" id="oNights">Nights</button></div>
+    </div>
+  </body>
+</html>

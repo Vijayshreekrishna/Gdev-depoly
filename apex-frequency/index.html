@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#10242e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Apex Frequency" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>Apex Frequency</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310242e'/%3E%3Cpath d='M4 18h5l3-9 5 16 4-11 2 4h5' fill='none' stroke='%23ffc247' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Dh6rPhYK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/CanvasPool-D2tzPPke.js">
+    <link rel="modulepreload" crossorigin href="./assets/canvasUtils-BAiQ06yU.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderTargetSystem-BEtPb9va.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-C473t026.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTexelRangeRects-rxQ59kRK.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dg4QEq7q.css">
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <div id="hud" hidden>
+      <div class="place"><b id="place">10</b><i>/10</i></div>
+      <dl class="laps">
+        <div><dt>Lap</dt><dd id="lap">1/3</dd></div>
+        <div><dt>Time</dt><dd id="time">0:00.0</dd></div>
+        <div><dt>Best</dt><dd id="best">none</dd></div>
+      </dl>
+
+      <div class="miles">
+        <div class="odo"><b id="miles">0.00</b> mi</div>
+        <div class="strip" id="strip"><span class="done" id="done"></span><span class="me" id="me"></span></div>
+        <div class="next" id="next"></div>
+      </div>
+
+      <svg id="map" viewBox="-6 -6 112 112" aria-hidden="true"></svg>
+
+      <div class="corner" id="corner" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 36V20q0-8 8-8h8M24 5l8 7-8 7" /></svg><span id="cornerDist">120</span></div>
+      <div class="cue" id="cue"></div>
+      <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <section class="radio" id="radio" aria-live="polite">
+        <header><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Juno</b><span class="chan">98.4</span></header>
+        <p id="radioText"></p>
+        <div class="choices" id="choices">
+          <button type="button" id="optA"><kbd id="keyA">Q</kbd><span><b></b><small></small></span></button>
+          <button type="button" id="optB"><kbd id="keyB">E</kbd><span><b></b><small></small></span></button>
+          <div class="timer"><span id="timer"></span></div>
+        </div>
+      </section>
+      <ul class="mods" id="mods"></ul>
+
+      <div class="dash">
+        <div class="revs" id="revs"></div>
+        <div class="speed"><b id="gear">1</b><span><strong id="mph">0</strong><small>mph</small></span></div>
+        <div class="gauge"><span>Tyre</span><em><i id="tyre"></i></em></div>
+        <div class="gauge"><span>Heat</span><em><i id="heat"></i></em></div>
+      </div>
+
+      <button type="button" class="pausebtn" id="pausebtn" aria-label="Pause"><i></i><i></i></button>
+      <div class="pads" id="pads">
+        <div class="slide" id="slide" aria-label="Drag to lean"><span>&#9664;</span><i id="knob"></i><span>&#9654;</span></div>
+        <button type="button" class="turn" id="padL" aria-label="Lean left">&#9664;</button>
+        <button type="button" class="turn right" id="padR" aria-label="Lean right">&#9654;</button>
+        <button type="button" class="brake" id="padB">Brake</button>
+        <button type="button" class="gas" id="padG">Gas</button>
+      </div>
+      <div class="rotate" id="rotate" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect class="faint" x="6" y="4" width="26" height="46" rx="4" /><rect x="14" y="32" width="46" height="26" rx="4" /></svg>
+        <b>Turn your phone sideways</b>
+        <button type="button" class="plain" id="upright">Play upright</button>
+      </div>
+    </div>
+
+    <main id="menu" class="panel" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="title">
+      <h1>Apex<br />Frequency</h1>
+      <svg class="signal" id="signal" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+      <p class="lede">Three laps, 7.5 miles, nine rivals and one voice in your helmet. Juno calls only when it matters. What you answer changes the bike.</p>
+      </div>
+      <div class="setup">
+      <fieldset><legend>Handling</legend>
+        <label><input type="radio" name="assist" value="1" /><span>Easy</span></label>
+        <label><input type="radio" name="assist" value="0.5" /><span>Normal</span></label>
+        <label><input type="radio" name="assist" value="0" /><span>Expert</span></label>
+      </fieldset>
+      <fieldset><legend>Rivals</legend>
+        <label><input type="radio" name="level" value="0.88" /><span>Rookie</span></label>
+        <label><input type="radio" name="level" value="1" /><span>Pro</span></label>
+      </fieldset>
+      <fieldset class="touchonly"><legend>Steering</legend>
+        <label><input type="radio" name="steer" value="slide" /><span>Slide</span></label>
+        <label><input type="radio" name="steer" value="buttons" /><span>Buttons</span></label>
+        <label><input type="radio" name="steer" value="tilt" /><span>Tilt</span></label>
+      </fieldset>
+      <fieldset><legend id="vibName">Vibration</legend>
+        <label><input type="radio" name="vib" value="1" /><span>Full</span></label>
+        <label><input type="radio" name="vib" value="0.5" /><span>Low</span></label>
+        <label><input type="radio" name="vib" value="0" /><span>Off</span></label>
+      </fieldset>
+      <fieldset><legend>Radio</legend>
+        <label><input type="radio" name="radio" value="1" /><span>Normal</span></label>
+        <label><input type="radio" name="radio" value="0.45" /><span>Quiet</span></label>
+        <label><input type="radio" name="radio" value="0" /><span>Text only</span></label>
+      </fieldset>
+      </div>
+      <button type="button" class="go" id="start">Start race</button>
+      <div class="help">
+      <dl class="keys">
+        <div><dt>Throttle, brake</dt><dd><kbd>&uarr;</kbd><kbd>&darr;</kbd></dd></div>
+        <div><dt>Lean</dt><dd><kbd>&larr;</kbd><kbd>&rarr;</kbd></dd></div>
+        <div><dt>Answer radio</dt><dd><kbd>Q</kbd><kbd>E</kbd></dd></div>
+        <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+      <p class="keys-touch">Left thumb leans. Right thumb works gas and brake. Tap an answer when Juno calls.</p>
+      <p class="note" id="note" role="status"></p>
+      <p class="record" id="record"></p>
+      </div>
+    </main>
+
+    <div id="pause" class="panel center" hidden>
+      <h2>Paused</h2>
+      <button type="button" class="go" id="resume">Resume race</button>
+      <button type="button" class="plain" id="restart">Restart race</button>
+      <button type="button" class="plain" id="quit">Back to menu</button>
+    </div>
+
+    <div id="result" class="panel center wide" hidden>
+      <h2 id="resTitle"></h2>
+      <p id="resLine"></p>
+      <div class="cols">
+        <ol id="resOrder"></ol>
+        <div>
+          <dl id="resStats"></dl>
+          <h3>Your radio answers</h3>
+          <ol id="resRadio" class="log"></ol>
+        </div>
+      </div>
+      <button type="button" class="go" id="again">Race again</button>
+      <button type="button" class="plain" id="toMenu">Back to menu</button>
+    </div>
+
+  </body>
+</html>

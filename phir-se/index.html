@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1c0f08" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A time-echo puzzle in an old haveli. Every loop you play is kept as an echo of you that repeats your moves. Work with your past selves to reach the exit." />
+    <title>Phir Se</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-D8TwnJKF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DCfl3NH1.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+        <span class="chip grow"><b id="hName"></b></span>
+        <span class="chip" title="Turns left in this loop"><canvas id="clock" width="64" height="64"></canvas><b id="hTurn"></b></span>
+        <span class="chip" title="Loop"><small>loop</small><b id="hLoop"></b></span>
+        <button type="button" class="hb" id="bTip" aria-label="Show the hint">?</button>
+      </div>
+      <div id="ctl">
+        <button type="button" class="cb" id="bUndo" aria-label="Undo"><span>&#8630;</span>Undo</button>
+        <button type="button" class="cb" id="bWait" aria-label="Wait one turn"><span>&#8987;</span>Wait</button>
+        <button type="button" class="cb big2" id="bRewind" aria-label="Rewind"><span>&#10226;</span>Rewind</button>
+        <button type="button" class="cb" id="bReset" aria-label="Start the room over"><span>&#8634;</span>Reset</button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a time-echo puzzle</p>
+        <h1>Phir Se</h1>
+        <p class="lede">Every loop you play is kept as an <b>echo of you</b> that repeats your moves, step for step. Hold doors for yourself, push crates for yourself, and walk out together.</p>
+        <button type="button" class="big" id="bPlay">Play</button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="rooms" class="screen" hidden>
+      <div class="card wide">
+        <h2>The Haveli</h2>
+        <p class="sub">Use as few loops as you can for ★★★. The first room of every chapter is open.</p>
+        <div id="roomList"></div>
+        <div class="row"><button type="button" class="tog" id="kBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pReset">Reset room</button><button type="button" class="tog" id="pMenu">Rooms</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2>You made it!</h2>
+        <p class="stars" id="rStars"></p>
+        <p class="sub" id="rText"></p>
+        <button type="button" class="big" id="rNext">Next room</button>
+        <div class="row"><button type="button" class="tog" id="rRetry">Play again</button><button type="button" class="tog" id="rMenu">Rooms</button></div>
+      </div>
+    </div>
+  </body>
+</html>

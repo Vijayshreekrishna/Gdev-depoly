@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a0814" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A block puzzle drawn like a rangoli. Drag pieces onto the board, fill rows and columns to burst them into colour powder, chase combos, and collect diyas and marigolds on the journey." />
+    <title>Rangoli Blocks</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-Evgj_fP4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dq6dfIOQ.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+        <span class="chip grow" id="hMain"></span>
+        <span class="chip" id="hSide"></span>
+        <button type="button" class="hb" id="bRestart" aria-label="Start again">&#8634;</button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a block puzzle</p>
+        <h1>Rangoli <span>Blocks</span></h1>
+        <p class="lede">Drag the pieces onto the board. Fill a <b>row</b> or a <b>column</b> and it bursts into colour powder. Burst again and again for combos.</p>
+        <button type="button" class="big" id="bClassic">Classic<small id="bestLine"></small></button>
+        <div class="row two"><button type="button" class="mode jour" id="bJourney">Journey<small>30 levels</small></button><button type="button" class="mode day" id="bDaily">Daily<small id="dLine"></small></button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="journey" class="screen" hidden>
+      <div class="card wide">
+        <h2>The Journey</h2>
+        <p class="sub">Collect what each level asks for. Use as few pieces as you can for ★★★. The first level of every chapter is open.</p>
+        <div id="levelList"></div>
+        <div class="row"><button type="button" class="tog" id="kBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pRestart">Restart</button><button type="button" class="tog" id="pMenu">Menu</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead">Beautiful!</h2>
+        <p class="stars" id="rStars"></p>
+        <p class="sub" id="rText"></p>
+        <button type="button" class="big" id="rNext">Next level</button>
+        <div class="row"><button type="button" class="tog" id="rRetry">Play again</button><button type="button" class="tog" id="rMenu">Map</button></div>
+      </div>
+    </div>
+
+    <div id="over" class="pop" hidden>
+      <div class="card">
+        <h2 id="oHead">No more space!</h2>
+        <p class="score" id="oScore"></p>
+        <p class="sub" id="oText"></p>
+        <button type="button" class="big" id="oRetry">Play again</button>
+        <div class="row"><button type="button" class="tog" id="oMenu">Menu</button></div>
+      </div>
+    </div>
+  </body>
+</html>

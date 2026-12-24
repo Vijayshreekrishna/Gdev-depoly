@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#140a06" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A light puzzle in a temple at sunset. Turn and place mirrors, jaali screens, coloured glass and a cut diamond to steer sunbeams and light every diya in its own colour, without waking the owls. 30 puzzles and a daily one." />
+    <title>Suraj Darpan</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-C-yrWksu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CbzfB59W.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">&#10074;&#10074;</button>
+        <span class="chip grow"><b id="hName"></b></span>
+        <span class="chip" title="Moves, and the fewest it can be done in"><small>moves</small><b id="hMoves"></b></span>
+        <span class="chip" title="Diyas lit"><i class="diya"></i><b id="hLamps"></b></span>
+      </div>
+      <div id="tray" aria-label="Pieces to place"></div>
+      <div id="ctl">
+        <button type="button" class="cb" id="bUndo" aria-label="Undo"><span>&#8630;</span>Undo</button>
+        <button type="button" class="cb" id="bReset" aria-label="Start the puzzle over"><span>&#8634;</span>Reset</button>
+        <button type="button" class="cb" id="bHint" aria-label="Show a hint"><span>&#10022;</span>Hint</button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a light puzzle at sunset</p>
+        <h1>Suraj Darpan</h1>
+        <p class="lede">Turn and place <b>mirrors</b>, jaali screens, coloured glass and a cut diamond. Steer the last sunbeams of the day and light every diya in <b>its own colour</b>, without waking the owls.</p>
+        <button type="button" class="big" id="bPlay">Play</button>
+        <button type="button" class="daily" id="bDaily"><span>Daily darpan</span><small id="dInfo"></small></button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="halls" class="screen" hidden>
+      <div class="card wide">
+        <h2>The Temple</h2>
+        <p class="sub">Light every diya in as few moves as you can for ★★★. The first puzzle of every hall is open.</p>
+        <div id="list"></div>
+        <div class="row"><button type="button" class="tog" id="kBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pReset">Start over</button><button type="button" class="tog" id="pMenu">Temple</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead">All lit!</h2>
+        <p class="stars" id="rStars"></p>
+        <p class="sub" id="rText"></p>
+        <button type="button" class="big" id="rNext">Next puzzle</button>
+        <div class="row"><button type="button" class="tog" id="rRetry">Play again</button><button type="button" class="tog" id="rMenu">Temple</button></div>
+      </div>
+    </div>
+  </body>
+</html>
