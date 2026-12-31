@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#24304a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Pothole Party</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-BDl9wItv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-EA1bWTe2.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="goal"><b id="hTime">1:30</b><span id="hGoal"></span><i id="hBar"><u></u></i></div>
+      <ol id="board"></ol>
+      <div class="tools"><button type="button" id="bInfo" aria-label="Level info">i</button><button type="button" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="size"><b id="hSize"></b><span id="hCan"></span></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <div id="call"></div>
+      <div id="stick" hidden><i></i></div>
+      <div id="keys"></div>
+    </div>
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card"><h1>Pothole<br />Party</h1>
+        <p>The rain made you a pothole. Swallow the town.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="bQuick">Quick game</button><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="how" id="how"></p></div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>Pick a level</h2><span id="total"></span></header><div id="districts"></div></div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep going</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pMap">Levels</button></div></div>
+    <div id="info" class="pop" hidden><h2 id="iT"></h2><p id="iGoal"></p><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="win" class="pop" hidden><h2 id="wT"></h2><div id="wS"></div><p id="wP"></p><ol id="wBoard"></ol><button type="button" class="big" id="next"></button><div class="row"><button type="button" class="tog" id="wRetry">Play again</button><button type="button" class="tog" id="wMap">Levels</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

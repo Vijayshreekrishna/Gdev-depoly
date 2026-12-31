@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a0c16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>The Nasty Director</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-BsIJdkbl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/CanvasPool-DfxUJsi2.js">
+    <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CN_MGOvr.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderTargetSystem-CGi0HoZn.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-Y70SBmU0.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTexelRangeRects-wDaZGQB_.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Csp_7MsS.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div class="tag"><b id="hScene"></b><span id="hName"></span></div>
+      <div class="tag right"><span>Take</span><b id="hTake">1</b></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="Scene info">i</button><button type="button" id="bRetry" aria-label="Restart scene">&#8635;</button><button type="button" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <p id="say"></p>
+      <div id="cut">Cut!</div>
+      <div class="pads"><button type="button" id="pL" aria-label="Left">&#9664;</button><button type="button" id="pR" aria-label="Right">&#9654;</button><button type="button" id="pJ">Jump</button></div>
+    </div>
+    <div id="rotate" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="faint" x="6" y="4" width="26" height="46" rx="4" /><rect x="14" y="32" width="46" height="26" rx="4" /></svg><b>Turn your phone sideways</b><button type="button" class="tog" id="upright">Play upright</button></div>
+    <div id="curtain" aria-hidden="true"><i></i><i></i><div id="slate"><em></em><b id="slA"></b><span id="slB"></span></div></div>
+
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="bill"><h1>The Nasty<br />Director</h1><p>You are the understudy. The Director wants you gone.</p>
+        <button type="button" class="big" id="play">Take the stage</button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="how" id="how">Arrows or A and D to run. Space, W or Up to jump.</p></div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="bill wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>Tonight's programme</h2><span id="total"></span></header><div id="acts"></div></div>
+    </main>
+    <div id="pause" class="card" hidden><h2>Interval</h2><button type="button" class="big" id="resume">Keep going</button><button type="button" class="tog" id="pMap">Programme</button></div>
+    <div id="info" class="card" hidden><h2 id="iT"></h2><p><b>Goal:</b> reach the real exit alive. Every death is another take.</p><p id="iHint"></p><button type="button" class="tog" id="iReveal">Show the hint</button><button type="button" class="tog" id="iDemo">Watch how it is done</button><button type="button" class="big" id="iClose">Back to the scene</button></div>
+    <div id="win" class="card" hidden><h2 id="wT"></h2><p id="wP"></p><button type="button" class="big" id="next">Next scene</button><button type="button" class="tog" id="wMap">Programme</button></div>
+  </body>
+</html>

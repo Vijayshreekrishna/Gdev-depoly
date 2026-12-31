@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#3b3144" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Draw ink lines and let the egg roll. Land too hard and it cracks. Get Anda home to the nest across 20 notebook pages." />
+    <title>Ink &amp; Anda</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CoIsVE9Q.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kIubE2cX.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="bar">
+        <button type="button" class="tool" id="bMenu" aria-label="Pages">&#9776;</button>
+        <div id="lvlName"><b id="hName"></b><span id="hNum"></span></div>
+        <div id="pot"><span>ink</span><i><b id="potFill"></b><s id="pot3"></s><s id="pot2"></s></i></div>
+      </div>
+      <div id="tools">
+        <button type="button" class="tool" id="bUndo">Undo</button>
+        <button type="button" class="tool" id="bClear">Clear</button>
+        <button type="button" class="tool" id="bHint">Hint</button>
+        <button type="button" class="go" id="bGo">Roll!</button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">a notebook puzzle</p>
+        <h1>Ink <span>&amp;</span> Anda</h1>
+        <p class="lede"><b>Draw</b> lines with your finger or mouse, then let the egg <b>roll</b>. Land too hard and Anda cracks. Get Anda home to the nest.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="map" class="screen" hidden>
+      <div class="card wide">
+        <h2>Pages</h2>
+        <p class="sub" id="mapStars"></p>
+        <div id="chapters"></div>
+        <div class="row"><button type="button" class="tog" id="mBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead">Home!</h2>
+        <p class="stars" id="rStars"></p>
+        <p class="sub" id="rText"></p>
+        <button type="button" class="big" id="rMain">Next page</button>
+        <div class="row"><button type="button" class="tog" id="rRetry">Try again</button><button type="button" class="tog" id="rMap">Pages</button></div>
+      </div>
+    </div>
+  </body>
+</html>

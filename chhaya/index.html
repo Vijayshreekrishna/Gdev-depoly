@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1a1230" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Chhaya: turn a jumble of Nani's things in front of the lamp until its shadow becomes the picture, and the story comes alive on the wall." />
+    <title>Chhaya</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-C4QS9I8z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DZJJ5FdQ.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><p>Lighting the lamp<i>…</i></p></div>
+    <div id="hud" hidden>
+      <div class="chip" id="hTitle"><small id="hWorld"></small><b id="hName"></b></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tip" class="tip" hidden><p id="tipText"></p><button type="button" id="tipOk">Got it</button></div>
+      <div id="swipe" hidden aria-hidden="true"><i></i></div>
+      <div id="bottom">
+        <div class="lampmeter" id="meter" aria-hidden="true"><i></i><span>closer</span></div>
+        <div class="pieces" id="pieces" hidden><button type="button" data-p="0">Left bunch</button><button type="button" data-p="1">Right bunch</button></div>
+        <button type="button" id="bHint" class="hint">Nani's hint <small id="hintN"></small></button>
+      </div>
+      <div id="keys"></div>
+    </div>
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card">
+        <p class="eyebrow">Nani's shadow stories</p>
+        <h1>Chhaya</h1>
+        <p class="tag">Turn a jumble of Nani's things in front of the lamp until its shadow becomes the picture, and the story comes alive on the wall.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <button type="button" class="daily" id="tDaily"><b>Today's shadow</b><span id="tDailyText"></span></button>
+        <div class="row"><button type="button" class="tog" id="tHow">How to play</button><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button><button type="button" class="tog" id="tFull">Full screen</button></div>
+        <p class="best" id="tStars"></p>
+      </div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="card wide"><header><h2>Nani's stories</h2><button type="button" class="tog" id="mBack">Back</button></header><div class="worlds" id="worlds"></div></div>
+    </main>
+    <div id="story" class="pop story" hidden>
+      <p class="eyebrow" id="sKicker"></p>
+      <h2 id="sName"></h2>
+      <p class="line" id="sLine"></p>
+      <div class="starline" id="sStars"></div>
+      <p class="small" id="sMeta"></p>
+      <div class="row"><button type="button" class="big" id="sNext">Next</button><button type="button" class="tog" id="sAgain">Again</button><button type="button" class="tog" id="sMap">Stories</button></div>
+    </div>
+    <div id="pause" class="pop" hidden>
+      <h2>Paused</h2>
+      <div class="row"><button type="button" class="big" id="pResume">Back to it</button></div>
+      <div class="row"><button type="button" class="tog" id="pRestart">Start again</button><button type="button" class="tog" id="pMap">Stories</button><button type="button" class="tog" id="pTitle">Title</button></div>
+    </div>
+    <div id="how" class="pop" hidden>
+      <h2>How to play</h2>
+      <div id="howList" class="howrows"></div>
+      <button type="button" class="big" id="howOk">Got it</button>
+    </div>
+    <div id="wipe"></div>
+  </body>
+</html>

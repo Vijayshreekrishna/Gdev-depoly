@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#3a2414" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Gulel: pull the slingshot, let fly, and break every dahi handi in the lanes, ghats, melas and rooftops." />
+    <title>Gulel</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-BEV0cO_X.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BSVmADsS.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="score"><span id="pots" aria-label="Handis left"></span><span id="can" class="starline" aria-label="Stars still possible"></span></div>
+      <div class="tools"><button type="button" id="bRetry" aria-label="Restart">&#8635;</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="new" hidden><b id="nBall"></b><span><strong id="nName"></strong><small id="nWhat"></small></span></div>
+      <div id="hint" hidden aria-hidden="true"><i class="hand"></i></div>
+      <div id="tapHint" hidden aria-hidden="true"><i></i>TAP</div>
+      <div id="words"></div>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card big-card"><h1>Gulel</h1>
+        <p>Pull back. Let fly. Break every handi.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="rot" aria-hidden="true">&#8635; turn your phone sideways for a wider yard</p></div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>Pick a yard</h2><span id="total"></span></header><div id="board" hidden></div><div class="worlds" id="worlds"></div></div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Ruko</h2><button type="button" class="big" id="resume">Play on</button><div class="row"><button type="button" class="tog" id="pRetry">&#8635; Restart</button><button type="button" class="tog" id="pMap">Levels</button></div></div>
+    <div id="win" class="pop" hidden><h2 id="wT"></h2><div class="starline" id="wS"></div><div id="wP" class="potline"></div><button type="button" class="big" id="next"></button><div class="row"><button type="button" class="tog" id="wRetry">&#8635; Again</button><button type="button" class="tog" id="wMap">Levels</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+  </body>
+</html>

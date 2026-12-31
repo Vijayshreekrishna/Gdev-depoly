@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2a1238" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="One wall, everyone's colours. Paint a wall together with friends: race to cover it, copy a rangoli, draw and guess, or paint a free mural." />
+    <title>Rang Deewar</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-dfPwsRuh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BmQBaZkC.css">
+  </head>
+  <body>
+    <canvas id="cv"></canvas>
+    <div id="hud" hidden>
+      <button type="button" id="hPause" class="hb">❚❚</button>
+      <div id="clock" hidden></div>
+      <div id="toast" hidden></div>
+      <div id="banner" hidden><b id="bnBig"></b><span id="bnSmall"></span></div>
+      <div id="modeUI"></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <h1>Rang <span>Deewar</span></h1>
+        <p class="tag">one wall · everyone's colours</p>
+        <div class="modes" id="modes"></div>
+        <div class="row big">
+          <button type="button" class="go" id="bPlay">▶ Play</button>
+          <button type="button" class="go alt" id="bFriends">👥 With friends</button>
+        </div>
+        <div class="row"><button type="button" class="tog" id="tSound"></button><button type="button" class="tog" id="bHow">How</button></div>
+      </div>
+    </main>
+
+    <main id="friends" class="screen" hidden>
+      <div class="card">
+        <h2>Play together</h2>
+        <p class="mode-line" id="fMode"></p>
+        <div id="fOn">
+          <button type="button" class="go" id="bQuick">⚡ Quick match</button>
+          <button type="button" class="go alt" id="bCreate">🏠 Make a room</button>
+          <form class="join" id="fJoin"><input id="joinCode" maxlength="8" placeholder="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit" class="go small">Join</button></form>
+        </div>
+        <p class="note" id="fOff" hidden>Playing with friends works on <b>jumby.games</b>. Here you can play with bots.</p>
+        <p class="note" id="fMsg" hidden></p>
+        <div class="row"><button type="button" class="tog" id="fBack">← Back</button></div>
+      </div>
+    </main>
+
+    <main id="lobby" class="screen" hidden>
+      <div class="card">
+        <p class="mode-line" id="lMode"></p>
+        <div class="code"><small>Room</small><b id="lCode"></b><button type="button" class="tog" id="lInvite">📨 Invite</button></div>
+        <ul class="people" id="lPeople"></ul>
+        <p class="note" id="lNote"></p>
+        <button type="button" class="go" id="lStart">▶ Start</button>
+        <div class="row"><button type="button" class="tog" id="lLeave">Leave</button></div>
+      </div>
+    </main>
+
+    <main id="how" class="screen" hidden>
+      <div class="card wide">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li><b>🎨 Rang Ladai:</b> two teams, one wall, 90 s. Drag to paint in your colour. Lift to refill ink. Paint over 🪣 🧻 💦 ❄️ to grab them. More wall wins.</li>
+          <li><b>🌸 Rangoli:</b> copy the rangoli on your square. Every dot mirrors 8 ways. Closest copy wins.</li>
+          <li><b>✏️ Pehchano:</b> one draws a word, the rest type guesses. Quicker guesses score more.</li>
+          <li><b>🖌 Deewar:</b> paint anything together. ▶ plays it back.</li>
+        </ul>
+        <div class="row"><button type="button" class="tog" id="hBack">← Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2 id="pHead">Paused</h2>
+        <button type="button" class="go" id="pResume">Back in</button>
+        <div class="row"><button type="button" class="tog" id="pQuit">Leave</button></div>
+      </div>
+    </div>
+
+    <div id="result" class="pop" hidden>
+      <div class="card">
+        <h2 id="rHead"></h2>
+        <p class="sub" id="rSub"></p>
+        <ol class="rows" id="rRows"></ol>
+        <button type="button" class="go" id="rAgain">Again</button>
+        <p class="note" id="rWait" hidden>Waiting for the host…</p>
+        <div class="row"><button type="button" class="tog" id="rMenu">Menu</button></div>
+      </div>
+    </div>
+  </body>
+</html>

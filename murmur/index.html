@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#5d6fa3" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Lead a murmuration of starlings home through the evening sky: hold to pack tight, let go to spread wide." />
+    <title>Murmur</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-DKR7sw45.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cu5DMOvS.css">
+  </head>
+  <body>
+    <canvas id="sky"></canvas>
+    <div id="hud" hidden>
+      <div class="chip" id="flock"><b id="hBirds">40</b><span id="hNeed">birds</span></div>
+      <div class="chip" id="dist"><b id="hScore">0</b><span id="hSky"></span></div>
+      <div id="bar" hidden><i id="barFill"></i></div>
+      <button type="button" id="bPause" aria-label="Pause">&#10073;&#10073;</button>
+      <div id="tip" hidden></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <h1>Murmur</h1>
+        <button type="button" class="big" id="play">Play</button>
+        <button type="button" class="daily" id="bDaily">Today's flight <small id="dSub"></small></button>
+        <div class="row"><button type="button" class="tog" id="bFree">Free flight</button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+      </div>
+    </main>
+    <main id="flights" class="screen" hidden>
+      <div class="card wide">
+        <h2>Flights <small id="fStars"></small></h2>
+        <div class="evenings" id="fList"></div>
+        <div class="row"><button type="button" class="tog" id="fBack">Back</button></div>
+      </div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Fly on</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pHome">Menu</button></div></div>
+    <div id="over" class="pop" hidden><h2 id="oHead"></h2><p class="score" id="oScore"></p><p class="stats" id="oStats"></p><button type="button" class="big" id="again"></button><div class="row"><button type="button" class="tog" id="oRetry">Again</button><button type="button" class="tog" id="oHome">Menu</button></div></div>
+  </body>
+</html>

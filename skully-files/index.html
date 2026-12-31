@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#120c1e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Mikasa is a girl detective in a deerstalker. With Sandy, her home-built hover gadget, and Skully, her orange tabby cat, she searches lamp-lit rooms in 3D, links clues on her board and names the culprit." />
+    <title>Skully Files</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-BZgSejME.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ClsNEFAd.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="bubbles"></div>
+    <div id="pointer" hidden><b></b><i></i></div>
+
+    <!-- icons, used as <svg><use href="#i-..."/></svg> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-look" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4" fill="currentColor"/><circle cx="5.2" cy="10.5" r="2.3" fill="currentColor"/><circle cx="9.2" cy="6.5" r="2.4" fill="currentColor"/><circle cx="14.8" cy="6.5" r="2.4" fill="currentColor"/><circle cx="18.8" cy="10.5" r="2.3" fill="currentColor"/></symbol>
+      <symbol id="i-uv" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="currentColor"/><rect x="9" y="17.5" width="6" height="2.2" rx="1" fill="currentColor"/><path d="M2.5 9H4.5M19.5 9h2M4.5 3.5l1.5 1.5M19.5 3.5 18 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="9" r="1.8" fill="currentColor"/><circle cx="16" cy="13.5" r="1.8" fill="currentColor"/><path d="M8 9l8 4.5" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><path d="M8.6 8.6a3.6 3.6 0 1 1 5 3.3c-1 .5-1.6 1.2-1.6 2.3v.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.9" fill="currentColor"/></symbol>
+      <symbol id="i-cases" viewBox="0 0 24 24"><path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h5l2 2.2h8a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z" fill="currentColor"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="3" fill="currentColor"/><circle cx="17.5" cy="15.5" r="3" fill="currentColor"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4.5v14l-5-4.5H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M19.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <!-- play: floating round buttons over the room -->
+    <div id="hud" hidden>
+      <button type="button" id="bPause" class="rb sm" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+      <div id="caseChip"><b id="caseName"></b><span id="pips"><i data-slot="who">Who</i><i data-slot="how">How</i><i data-slot="why">Why</i></span></div>
+      <button type="button" id="bHint" class="rb sandyb" aria-label="Ask Sandy for a hint"><img data-art="sandy" alt="" /><span id="batt"><i></i><i></i><i></i></span></button>
+      <div id="dock">
+        <button type="button" class="tool" data-tool="look" aria-label="Mikasa looks"><span class="rb"><svg><use href="#i-look"/></svg></span><em>Look</em></button>
+        <button type="button" class="tool" data-tool="paw" aria-label="Send Skully"><span class="rb"><svg><use href="#i-paw"/></svg></span><em>Skully</em></button>
+        <button type="button" class="tool" data-tool="uv" aria-label="Sandy's UV lamp"><span class="rb"><svg><use href="#i-uv"/></svg></span><em>UV</em></button>
+      </div>
+      <button type="button" id="bBoard" class="rb big" aria-label="Clue board"><svg><use href="#i-board"/></svg><b id="nClues">0</b><em>Board</em></button>
+      <div id="say" hidden></div>
+    </div>
+
+    <!-- a clue as it is found -->
+    <div id="lens" hidden><div class="glass"><img alt="" /></div><b></b></div>
+
+    <!-- the clue board -->
+    <section id="board" class="screen" hidden>
+      <div class="panel cork">
+        <header><button type="button" class="rb sm" id="bBack" aria-label="Back to the room"><svg><use href="#i-back"/></svg></button><h2>Clue Board</h2><span id="slips" class="chip"></span></header>
+        <div id="slots">
+          <div class="slot" data-slot="who"><b>Who?</b><p></p></div>
+          <div class="slot" data-slot="how"><b>How?</b><p></p></div>
+          <div class="slot" data-slot="why"><b>Why?</b><p></p></div>
+        </div>
+        <p id="boardTip"></p>
+        <div id="cards"></div>
+        <svg id="strings"></svg>
+        <div id="notes"></div>
+        <footer><div id="lineup"></div><button type="button" class="btn red" id="bAccuse" disabled>Accuse!</button></footer>
+      </div>
+    </section>
+
+    <!-- the accusation: a police lineup -->
+    <section id="accuse" class="screen" hidden>
+      <div class="wall">
+        <header><button type="button" class="rb sm" id="accBack" aria-label="Back to the board"><svg><use href="#i-back"/></svg></button><h2 id="accQ">Who did it?</h2></header>
+        <div id="accPeople"></div>
+        <div id="accProofs" hidden></div>
+      </div>
+    </section>
+
+    <!-- case start: letterbox bars over the room -->
+    <section id="intro" class="screen" hidden>
+      <div class="bars"><i></i><i></i></div>
+      <div class="introText"><p class="case" id="introN"></p><h2 id="introT"></h2><p class="hook" id="introHook"></p><div id="introTools"></div>
+        <button type="button" class="btn gold" id="introGo"><svg><use href="#i-play"/></svg>Start</button></div>
+    </section>
+    <section id="result" class="screen" hidden>
+      <div class="panel paper">
+        <div class="mug"><img id="resImg" alt="" /><div class="stamp" id="resStamp">Case Closed</div></div>
+        <div id="resStars"></div>
+        <p id="resText"></p>
+        <div class="row"><button type="button" class="rb sm" id="resCases" aria-label="Cases"><svg><use href="#i-cases"/></svg></button><button type="button" class="btn gold" id="resNext">Next case</button><button type="button" class="rb sm" id="resAgain" aria-label="Play again"><svg><use href="#i-redo"/></svg></button></div>
+      </div>
+    </section>
+
+    <!-- the title, with the live 3D trio behind it -->
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen"><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="logo"><p>Mikasa · Sandy · Skully</p><h1><span>Skully</span><span>Files</span></h1></div>
+      <div class="menu">
+        <button type="button" class="btn gold huge" id="play"><svg><use href="#i-play"/></svg>Play<small id="pInfo"></small></button>
+        <div class="row">
+          <button type="button" class="rb" id="bCases" aria-label="Cases"><svg><use href="#i-cases"/></svg><em>Cases</em></button>
+          <button type="button" class="rb" id="bHow" aria-label="How to play"><svg><use href="#i-help"/></svg><em>How</em></button>
+          <button type="button" class="rb" id="tMusic" aria-label="Music"><svg><use href="#i-music"/></svg><em>Music</em></button>
+          <button type="button" class="rb" id="tSfx" aria-label="Sound"><svg><use href="#i-sound"/></svg><em>Sound</em></button>
+        </div>
+      </div>
+    </main>
+
+    <!-- how to play: five cards -->
+    <section id="how" class="screen" hidden>
+      <div class="panel howp">
+        <button type="button" class="rb sm close" id="howX" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+        <div id="howCards">
+          <div class="hc"><div class="pic"><img data-art="mikasa-point" alt="" /></div><h3><svg><use href="#i-look"/></svg>Look</h3><p>Tap anything. Mikasa checks it.</p></div>
+          <div class="hc"><div class="pic"><img data-art="skully-sniff" alt="" /></div><h3><svg><use href="#i-paw"/></svg>Sniff</h3><p>Too high, too low? Send Skully.</p></div>
+          <div class="hc"><div class="pic uvpic"><img data-art="sandy" alt="" /><img data-art="clue-prints" alt="" /></div><h3><svg><use href="#i-uv"/></svg>Glow</h3><p>Sandy's UV lamp shows hidden marks.</p></div>
+          <div class="hc"><div class="pic two"><img data-art="clue-trail" alt="" /><img data-art="clue-feather" alt="" /></div><h3><svg><use href="#i-board"/></svg>Link</h3><p>Pin 2 clues that fit: Who, How, Why.</p></div>
+          <div class="hc"><div class="pic"><img data-art="mikasa-cross" alt="" /></div><h3>Accuse!</h3><p>Name the culprit. Show the proof.</p></div>
+        </div>
+        <div class="howNav"><span id="howDots"></span><button type="button" class="btn gold" id="howNext">Next</button></div>
+      </div>
+    </section>
+
+    <section id="cases" class="screen" hidden>
+      <header class="top"><button type="button" class="rb sm" id="casesBack" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Case Files</h2><span class="chip" id="starTotal"></span></header>
+      <div id="caseList"></div>
+    </section>
+    <section id="pause" class="screen" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <button type="button" class="btn gold" id="resume"><svg><use href="#i-play"/></svg>Resume</button>
+        <div class="row">
+          <button type="button" class="rb" id="pRestart" aria-label="Restart case"><svg><use href="#i-redo"/></svg><em>Restart</em></button>
+          <button type="button" class="rb" id="pQuit" aria-label="Cases"><svg><use href="#i-cases"/></svg><em>Cases</em></button>
+          <button type="button" class="rb" id="pHow" aria-label="How to play"><svg><use href="#i-help"/></svg><em>How</em></button>
+          <button type="button" class="rb" id="pMusic" aria-label="Music"><svg><use href="#i-music"/></svg><em>Music</em></button>
+          <button type="button" class="rb" id="pSfx" aria-label="Sound"><svg><use href="#i-sound"/></svg><em>Sound</em></button>
+        </div>
+      </div>
+    </section>
+    <div id="loading"><div class="logo"><h1><span>Skully</span><span>Files</span></h1></div><div class="spin"><svg><use href="#i-look"/></svg></div><i><b id="loadBar"></b></i></div>
+  </body>
+</html>

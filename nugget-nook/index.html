@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2c1a14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Nugget Nook</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-CSw_v71k.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/CanvasPool-m2j67FpW.js">
+    <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CIoOmiZg.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderTargetSystem-D1B_LVJt.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-DSsrCiR-.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTexelRangeRects-DcXTHGRA.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DT_uOBNP.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div class="chips">
+        <span class="chip lvl"><b id="hLevel">1</b><i id="hName"></i></span>
+        <span class="chip gold" id="cGold"><em></em><b id="hGold">0/5</b></span>
+        <span class="chip gem" id="cGem"><em></em><b id="hGem">0/2</b></span>
+        <span class="chip key a" id="cKeyA" hidden><em></em></span>
+        <span class="chip key b" id="cKeyB" hidden><em></em></span>
+        <span class="chip dyn" id="cDyn" hidden><em></em><b id="hDyn">1</b></span>
+        <span class="chip time"><b id="hTime">0:00</b></span>
+      </div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="Level info">i</button><button type="button" id="bRestart" aria-label="Restart level">&#8635;</button><button type="button" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <p id="hint"></p>
+      <div id="stick" aria-hidden="true"><i></i></div>
+      <button type="button" id="bDyn" hidden>Dynamite</button>
+    </div>
+    <div id="iris"></div>
+
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <h1><span>N</span><span>u</span><span>g</span><span>g</span><span>e</span><span>t</span> <span>N</span><span>o</span><span>o</span><span>k</span></h1>
+      <p>Dig for gold. Grab the diamonds. Mind the rocks.</p>
+      <button type="button" class="big" id="play">Play</button>
+      <div class="row"><button type="button" class="tog daily" id="bDaily">Daily Dig</button></div>
+      <div class="row"><button type="button" class="tog" id="tMusic">Music on</button><button type="button" class="tog" id="tSfx">Sounds on</button></div>
+      <p class="how" id="how">Arrow keys or WASD to dig. Space drops dynamite. R restarts. I shows level info.</p>
+    </main>
+
+    <main id="map" class="screen" hidden>
+      <header><button type="button" class="tog" id="mapBack">Back</button><h2>Pick a dig</h2><span id="total"></span></header>
+      <div id="worlds"></div>
+    </main>
+
+    <div id="pause" class="card" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep digging</button><button type="button" class="tog" id="pRestart">Restart level</button><button type="button" class="tog" id="pMap">Level map</button></div>
+    <div id="info" class="card wide" hidden>
+      <h2 id="iTitle"></h2>
+      <div class="infocols">
+        <div>
+          <h3>Goal</h3><ul id="iGoal"></ul>
+          <h3 id="iHereT">In this level</h3><ul id="iHere" class="here"></ul>
+        </div>
+        <div>
+          <canvas id="iMap"></canvas>
+          <button type="button" class="tog" id="iShow">Show me how to solve it</button>
+          <ol id="iSteps"></ol>
+        </div>
+      </div>
+      <button type="button" class="big" id="iClose">Back to the dig</button>
+    </div>
+    <div id="win" class="card" hidden>
+      <h2 id="wTitle"></h2>
+      <div class="stars"><span id="s1"><i></i><small>Reached the hatch</small></span><span id="s2"><i></i><small id="s2t"></small></span><span id="s3"><i></i><small id="s3t"></small></span></div>
+      <button type="button" class="big" id="next">Next level</button><button type="button" class="tog" id="wAgain">Play again</button><button type="button" class="tog" id="wMap">Level map</button>
+    </div>
+  </body>
+</html>

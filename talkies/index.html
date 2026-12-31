@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#3a0612" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Talkies: a 3D pinball table in an old single-screen cinema. Film four scenes, lock balls for Interval multiball, and shoot for the Climax." />
+    <title>Talkies</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="module" crossorigin src="./assets/index-Cx5j-EE-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CbXYxK4a.css">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="loading"><p>Dimming the lights<i>…</i></p></div>
+    <div id="hud" hidden>
+      <canvas id="dmd" aria-label="Score display"></canvas>
+      <div class="tools"><button type="button" id="bInfo" aria-label="How to play">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <button type="button" id="launch" hidden><span id="lPull"></span><b>LAUNCH</b><small>hold · let go</small></button>
+      <div id="keys"></div>
+    </div>
+    <main id="title" class="screen" hidden><a href="../" style="position:fixed;z-index:9;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 16px 9px;border-radius:10px;background:rgba(20,12,16,.86);color:#fff6e0;font:800 16px/1.2 system-ui,sans-serif;text-decoration:none">All games</a>
+      <div class="card">
+        <p class="eyebrow">Now showing</p>
+        <h1>Talkies</h1>
+        <p class="tag">A pinball night at the single-screen cinema. Film four scenes, start the Interval, roll the Climax.</p>
+        <button type="button" class="big" id="play">Start the show</button>
+        <p class="best" id="tBest"></p>
+        <div class="posters" id="posters"></div>
+        <div class="row"><button type="button" class="tog" id="tInfo">How to play</button><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+      </div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Intermission</h2><button type="button" class="big" id="resume">Back to the show</button><div class="row"><button type="button" class="tog" id="pRestart">Restart</button><button type="button" class="tog" id="pTitle">Leave</button></div></div>
+    <div id="info" class="pop wide" hidden><h2>How to play</h2><ul id="iList"></ul><button type="button" class="big" id="iClose">Got it</button></div>
+    <div id="over" class="pop" hidden><p class="eyebrow">The End</p><h2 id="oScore"></h2><p id="oNote"></p><ol id="oList"></ol><div class="posters small" id="oPosters"></div><button type="button" class="big" id="again">Play again</button><div class="row"><button type="button" class="tog" id="oTitle">Title</button></div></div>
+  </body>
+</html>
